@@ -156,7 +156,7 @@ export const chatService = {
         formData.append('attachments', file, file.name);
       });
 
-      const headers: Record<string, string> = {};
+      const headers: Record<string, string> = { Accept: 'text/event-stream' };
       if (session?.access_token) headers.Authorization = `Bearer ${session.access_token}`;
       // Note: Do NOT set 'Content-Type' header manually when using FormData;
       // the browser will automatically set it to 'multipart/form-data' with the correct boundary.
