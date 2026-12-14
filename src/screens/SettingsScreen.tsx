@@ -216,7 +216,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       </div>
 
       {/* Settings hero uses the same soft glow and rounded gradient as Home */}
-      <section className="sunny-settings-hero sunny-settings-hero-glass relative isolate mb-7 overflow-hidden rounded-[30px] border p-5 sm:p-7 lg:p-9">
+      <section className="sunny-settings-hero relative isolate mb-7 overflow-hidden rounded-[30px] border border-[#4A2A73]/30 bg-gradient-to-br from-[#381A60] via-[#1A0A2E] to-[#12051F] p-5 shadow-[0_18px_55px_rgba(0,0,0,.2)] sm:p-7 lg:p-9">
         <div aria-hidden="true" className="sunny-settings-glow pointer-events-none absolute -right-8 -top-12 h-56 w-56 rounded-full bg-[#E879F9]/[0.10] blur-3xl" />
         <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <div className="max-w-2xl">
@@ -235,10 +235,10 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
               setProfileError(null);
               openExclusiveModal(() => setProfileModalVisible(true));
             }}
-            className="sunny-settings-profile sunny-settings-profile-glass flex items-center gap-3 rounded-[22px] border px-4 py-3.5 text-left sm:min-w-56"
+            className="sunny-settings-profile flex items-center gap-3 rounded-[22px] border border-white/10 bg-white/[0.055] px-4 py-3.5 text-left shadow-[inset_0_1px_0_rgba(255,255,255,.05)] sm:min-w-56"
             aria-label="Edit account profile"
           >
-            <div className="sunny-settings-profile-icon flex h-12 w-12 items-center justify-center rounded-2xl">
+            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#E879F9]/10 text-[#E879F9]">
               <UserIcon size={23} />
             </div>
             <div className="min-w-0">
