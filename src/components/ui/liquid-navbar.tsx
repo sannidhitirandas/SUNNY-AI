@@ -385,7 +385,8 @@ export function LiquidNavbar({
     const nav = navRef.current
     const focused = document.activeElement
     if (nav && focused && nav.contains(focused)) {
-      ;(focused as HTMLElement).blur()
+      const focusedElement = focused as HTMLElement
+      focusedElement.blur()
     }
   }, [hidden])
 
