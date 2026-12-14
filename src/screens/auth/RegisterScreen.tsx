@@ -156,22 +156,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
           .reg-hero, .reg-card, .reg-halo { animation: none !important; }
           .reg-sparkle { animation: none !important; opacity: 0.45; }
         }
-      
-        /* Pastel glass refresh: preserve registration, verification and back navigation. */
-        .reg-screen { background:radial-gradient(ellipse at 12% 8%,#FCE7F3 0%,transparent 42%),radial-gradient(ellipse at 88% 18%,#DBEAFE 0%,transparent 38%),linear-gradient(145deg,#F8F4FF 0%,#FDF2F8 52%,#EEF2FF 100%); }
-        .reg-card { background:rgba(255,255,255,.78); border-color:rgba(167,139,250,.32); box-shadow:0 24px 64px -30px rgba(91,65,130,.28),inset 0 1px 0 rgba(255,255,255,.92); }
-        .reg-hero h1,.reg-card label { color:#34234D!important; text-shadow:none!important; }
-        .reg-hero p { color:#6D5B83!important; text-shadow:none!important; }
-        .reg-card label { color:#45345D!important; }
-        .reg-card .sunny-app-field { color:#34234D; background:rgba(255,255,255,.9); border-color:rgba(167,139,250,.34); box-shadow:inset 0 1px 2px rgba(75,55,110,.05); }
-        .reg-card .sunny-app-field::placeholder { color:#9A8BAE; }
-        .reg-card .sunny-app-field:focus { border-color:#A78BFA; box-shadow:0 0 0 3px rgba(167,139,250,.18); }
-        .reg-cta .sunny-app-button { background:linear-gradient(120deg,#C4B5FD,#E9A8D4)!important; color:#34234D!important; box-shadow:0 10px 24px -12px rgba(139,92,246,.38)!important; }
-        .reg-cta .sunny-app-button:hover { background:linear-gradient(120deg,#DDD6FE,#FBCFE8)!important; }
-        .reg-screen .mt-6 { color:#76658C!important; }
-        .reg-screen .mt-6 button { color:#8058B5!important; }
-        .reg-sparkle { background:#B69AE8; box-shadow:0 0 10px rgba(182,154,232,.45); }
-        @media(max-width:480px){ .reg-screen .sunny-auth-shell{padding-left:1rem;padding-right:1rem;padding-top:2rem;padding-bottom:2rem;} .reg-card{border-radius:1.4rem;} }`}</style>
+      `}</style>
 
       {SPARKLES.map((sparkle, index) => (
         <span

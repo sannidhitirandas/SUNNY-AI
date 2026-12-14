@@ -135,7 +135,7 @@ const MessageBubbleBase: React.FC<MessageBubbleProps> = ({
               aria-label="Open message options"
               aria-expanded={menuOpen}
               onClick={() => setMenuOpen((open) => !open)}
-              className="flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-[#381A60] hover:text-[#A78BFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
+              className="flex h-7 w-7 items-center justify-center rounded-full text-white transition-colors hover:bg-[#381A60] hover:text-[#A78BFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/70 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100"
               title="Message options"
             >
               <MoreHorizontal size={16} />

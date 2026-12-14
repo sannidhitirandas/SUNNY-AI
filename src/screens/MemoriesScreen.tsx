@@ -163,7 +163,7 @@ export const MemoriesScreen: React.FC = () => {
   return (
     <div className="sunny-memories-screen flex-1 overflow-y-auto px-4 py-3 sm:px-6 w-full max-w-none overflow-x-hidden pb-8 sm:pb-10 lg:px-10 xl:px-14">
       {/* Shared Sunny website header */}
-      <div className="sunny-memories-topbar flex items-center justify-between py-2 mb-4">
+      <div className="flex items-center justify-between py-2 mb-4">
         <div className="flex items-center gap-2.5">
           <SunnySun compact className="h-14 w-14 shrink-0" />
           <div>
@@ -181,7 +181,7 @@ export const MemoriesScreen: React.FC = () => {
       </div>
 
       {/* Warm, spacious page intro matching the Home screen */}
-      <section className="sunny-memories-hero sunny-memory-hero-glass relative isolate mb-7 overflow-hidden rounded-[30px] border p-5 sm:p-7 lg:p-9">
+      <section className="sunny-memories-hero relative isolate mb-7 overflow-hidden rounded-[30px] border border-[#4A2A73]/30 bg-gradient-to-br from-[#381A60] via-[#1A0A2E] to-[#12051F] p-5 shadow-[0_18px_55px_rgba(0,0,0,.2)] sm:p-7 lg:p-9">
         <div aria-hidden="true" className="sunny-memory-glow pointer-events-none absolute -right-8 -top-12 h-56 w-56 rounded-full bg-[#E879F9]/[0.10] blur-3xl" />
         <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
           <div className="max-w-2xl">
@@ -193,7 +193,7 @@ export const MemoriesScreen: React.FC = () => {
               A private space for the details you choose to share with Sunny. You’re always in control of what stays.
             </p>
           </div>
-          <div className="sunny-memory-count sunny-memory-count-glass flex items-center gap-3 rounded-[22px] border px-4 py-3.5 sm:min-w-40">
+          <div className="sunny-memory-count flex items-center gap-3 rounded-[22px] border border-white/10 bg-white/[0.055] px-4 py-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,.05)] sm:min-w-40">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E879F9]/10 text-[#E879F9]">
               <Brain size={22} />
             </div>
@@ -222,11 +222,10 @@ export const MemoriesScreen: React.FC = () => {
       ) : (
         <>
           {/* Search bar */}
-          <div className="sunny-memory-search sunny-memory-search-glass relative my-5 flex max-w-2xl items-center">
+          <div className="sunny-memory-search relative my-5 flex max-w-2xl items-center">
             <Search size={16} className="absolute left-3.5 text-[#AA92CC]" />
             <input
               type="text"
-              aria-label="Search saved memories"
               placeholder="Search memories..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -236,8 +235,7 @@ export const MemoriesScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-2 flex h-11 w-11 items-center justify-center rounded-full text-[#AA92CC] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A978C8]"
-                aria-label="Clear memory search"
+                className="absolute right-3 text-[#AA92CC] hover:text-white"
               >
                 <X size={15} />
               </button>
@@ -253,8 +251,7 @@ export const MemoriesScreen: React.FC = () => {
                   key={item.value}
                   type="button"
                   onClick={() => setSelectedCategory(item.value)}
-                  aria-pressed={isSelected}
-                  className={`sunny-memory-filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
+                  className={`px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
                     isSelected
                       ? 'border-[#E879F9]/55 bg-[#E879F9]/15 text-[#E879F9] shadow-[0_4px_16px_rgba(217,70,239,.08)]'
                       : 'border-[#4A2A73]/45 bg-[#25103F]/80 text-[#B9AACA] hover:border-[#E879F9]/30 hover:text-white'
@@ -274,7 +271,7 @@ export const MemoriesScreen: React.FC = () => {
 
           {/* Memory card deck */}
           {filteredMemories.length > 0 ? (
-            <section className="sunny-memory-deck sunny-memory-deck-glass mx-auto w-full max-w-2xl" aria-label="Stacked memories">
+            <section className="sunny-memory-deck mx-auto w-full max-w-2xl" aria-label="Stacked memories">
               <div className="mb-5 flex items-end justify-between gap-3 px-1">
                 <div>
                   <p className="text-sm font-semibold text-[#F8F1FF]">A little collection of you</p>
@@ -316,7 +313,7 @@ export const MemoriesScreen: React.FC = () => {
               </div>
 
               {filteredMemories.length > 1 && (
-                <div className="sunny-memory-deck-navigation sunny-memory-controls-glass">
+                <div className="sunny-memory-deck-navigation">
                   <button
                     type="button"
                     onClick={() => goTo(-1)}

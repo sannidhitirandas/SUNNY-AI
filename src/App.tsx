@@ -29,7 +29,6 @@ import { resolveAppRoute } from '@/lib/authRouting';
 import { resolveAndroidBackAction, type AndroidBackState } from '@/lib/androidBackNavigation';
 import { apiUrl } from '@/lib/api';
 import LiquidNavbar from '@/components/ui/liquid-navbar';
-import { SunnyLogo } from '@/components/brand/SunnyLogo';
 
 import {
   Home,
@@ -419,8 +418,8 @@ export function App() {
             <source src="/sunny-home-background.mp4" type="video/mp4" />
           </video>
         </div>
-        <div className="sunny-prehome-loading-content flex flex-col items-center" role="status" aria-live="polite" aria-label="Sunny is getting ready">
-          <SunnyLogo size="large" />
+        <div className="sunny-prehome-loading-content" role="status" aria-live="polite" aria-label="Sunny is getting ready">
+          <div className="w-8 h-8 rounded-full border-3 border-[#E879F9] border-t-transparent animate-spin" />
           <span className="mt-4 text-[11px] font-bold tracking-[0.18em] text-[#E879F9]">GETTING SUNNY READY</span>
         </div>
       </div>

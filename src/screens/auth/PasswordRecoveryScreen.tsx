@@ -52,18 +52,7 @@ export const PasswordRecoveryScreen: React.FC = () => {
           border-color:rgba(217,70,239,.9); box-shadow:0 0 0 3px rgba(217,70,239,.13);
         }
         .sunny-recovery-card input:focus { outline:none; }
-      
-        /* Pastel glass refresh: retain password validation and recovery actions. */
-        .sunny-recovery-screen { background:radial-gradient(ellipse at 12% 8%,#FCE7F3 0%,transparent 42%),radial-gradient(ellipse at 88% 18%,#DBEAFE 0%,transparent 38%),linear-gradient(145deg,#F8F4FF 0%,#FDF2F8 52%,#EEF2FF 100%); }
-        .sunny-recovery-content h1 { color:#34234D!important; text-shadow:none!important; }
-        .sunny-recovery-content > p { color:#6D5B83!important; text-shadow:none!important; }
-        .sunny-recovery-card { background:rgba(255,255,255,.78); border-color:rgba(167,139,250,.32); box-shadow:0 24px 64px -30px rgba(91,65,130,.28),inset 0 1px 0 rgba(255,255,255,.92); }
-        .sunny-recovery-card label { color:#45345D!important; text-shadow:none!important; }
-        .sunny-recovery-card .sunny-app-field { color:#34234D; background:rgba(255,255,255,.9); border-color:rgba(167,139,250,.34); }
-        .sunny-recovery-card .sunny-app-field::placeholder { color:#9A8BAE; }
-        .sunny-recovery-card .sunny-app-field:focus { border-color:#A78BFA; box-shadow:0 0 0 3px rgba(167,139,250,.18); }
-        .sunny-recovery-card .sunny-app-button:not([data-variant="ghost"]) { background:linear-gradient(120deg,#C4B5FD,#E9A8D4)!important;color:#34234D!important; }
-        @media(max-width:480px){.sunny-recovery-screen{padding-left:1rem;padding-right:1rem;padding-top:2rem;padding-bottom:2rem;}.sunny-recovery-card{border-radius:1.4rem;}}`}</style>
+      `}</style>
       <div className="sunny-recovery-content">
         <SunnyAuthHero
           compact

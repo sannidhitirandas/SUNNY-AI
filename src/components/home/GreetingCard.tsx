@@ -11,11 +11,8 @@ interface GreetingCardProps {
 
 function SunnySunArtwork() {
   return (
-    <div aria-hidden="true" className="sunny-hero-art relative mx-auto flex h-40 w-full max-w-[270px] items-center justify-center sm:h-48 sm:max-w-[320px] lg:h-64 lg:max-w-[360px]">
+    <div aria-hidden="true" className="sunny-hero-art relative mx-auto flex h-36 w-full max-w-[270px] items-center justify-center sm:h-44 sm:max-w-[320px] lg:absolute lg:bottom-0 lg:right-3 lg:h-full lg:w-[43%] lg:max-w-none">
       <SunnySun className="relative z-10 h-full w-full" />
-      <span className="absolute right-[5%] top-[16%] z-20 rounded-2xl border border-white/85 bg-white/65 px-3 py-2 text-[10px] font-semibold text-[#8C65BE] shadow-[0_8px_20px_rgba(132,103,164,.12)] backdrop-blur-xl">
-        <Sparkles size={12} className="mr-1 inline" /> Here for you
-      </span>
     </div>
   );
 }
@@ -32,31 +29,33 @@ export const GreetingCard: React.FC<GreetingCardProps> = ({
   })();
 
   return (
-    <AppCard elevated className="sunny-home-hero relative isolate overflow-hidden rounded-[30px] p-5 sm:p-7 lg:p-9">
-      <div className="relative z-10 grid items-center gap-2 lg:grid-cols-[1.12fr_.88fr] lg:gap-6">
-        <div className="relative z-20">
-          <span className="sunny-home-eyebrow inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.18em]">
-            <Sparkles size={14} /> YOUR LITTLE CORNER OF SUNSHINE
-          </span>
-          <h2 className="mt-4 max-w-[620px] text-[2.15rem] font-semibold leading-[1.08] tracking-[-.045em] sm:text-5xl lg:text-[3.35rem]">
-            {greeting}, {displayName || 'sunshine'}.
-          </h2>
-          <p className="mt-3 max-w-[460px] text-sm leading-relaxed sm:text-base">
-            What’s the first little win we can make happen today?
-          </p>
-          <div className="mt-5 sm:mt-7">
-            <AppButton
-              title="Talk to Sunny"
-              onPress={onTalkPress}
-              variant="primary"
-              size="large"
-              icon={<MessageCircle size={18} className="text-white" />}
-              className="sunny-purple-cta w-full shadow-[0_8px_28px_rgba(155,114,242,0.28)] sm:w-auto sm:min-w-[190px]"
-            />
-          </div>
-        </div>
-        <SunnySunArtwork />
+    <AppCard elevated className="sunny-home-hero relative isolate overflow-hidden rounded-[30px] border border-[#A78BFA]/30 bg-gradient-to-br from-[#381A60] via-[#1E0B33] to-[#12051F] p-5 sm:p-7 lg:min-h-[300px] lg:p-9">
+      <div className="sunny-hero-glow pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full bg-[#A78BFA]/20 blur-3xl" />
+      <div className="relative z-20 flex items-center justify-between lg:mb-5">
+        <span className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-[#E9DEFF]">
+          <Sparkles size={16} className="sunny-shine" /> YOUR LITTLE CORNER OF SUNSHINE
+        </span>
+        <span className="hidden items-center gap-2 text-xs text-[#D6C7F2] sm:inline-flex"><Sparkles size={14} className="sunny-shine"/> A little space just for you</span>
       </div>
+      <div className="relative z-20 lg:max-w-[58%]">
+        <h1 className="mt-3 text-4xl font-semibold leading-[1.08] tracking-tight text-[#FBF8FF] sm:text-5xl lg:mt-0 lg:text-[3.65rem]">
+          {greeting}, {displayName || 'sunshine'}
+        </h1>
+        <p className="mt-3 max-w-lg text-[15px] leading-relaxed text-[#D8CBEF] sm:text-lg">
+          A little warmth, just for you. Whatever kind of day it’s been, you’re welcome here.
+        </p>
+        <div className="mt-3 lg:mt-7">
+          <AppButton
+            title="Talk to Sunny"
+            onPress={onTalkPress}
+            variant="primary"
+            size="large"
+            icon={<MessageCircle size={18} className="text-white" />}
+            className="sunny-purple-cta w-full shadow-[0_8px_28px_rgba(155,114,242,0.28)] sm:w-auto sm:min-w-[190px]"
+          />
+        </div>
+      </div>
+      <SunnySunArtwork />
     </AppCard>
   );
 };
