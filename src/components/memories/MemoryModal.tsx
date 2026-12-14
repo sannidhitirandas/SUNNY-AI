@@ -70,8 +70,8 @@ export const MemoryModal: React.FC<MemoryModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#12051F]/80 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-[#25103F] border border-[#4A2A73] rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+    <div className="sunny-memory-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#12051F]/80 backdrop-blur-xs">
+      <div className="sunny-memory-modal-panel w-full max-w-md border rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#4A2A73]">
           <h2 className="text-lg font-bold text-white">
             {editingMemory ? 'Edit Memory' : 'Add New Memory'}
