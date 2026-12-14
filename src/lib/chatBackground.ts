@@ -35,6 +35,8 @@ export interface ChatBubbleGradient {
 export interface ChatBackgroundOption {
   id: ChatBackgroundId;
   label: string;
+  /** Device-specific display name for the mobile artwork. */
+  mobileLabel?: string;
   pc: string | null;
   mobile: string | null;
   thumb: string | null;
@@ -45,10 +47,12 @@ export interface ChatBackgroundOption {
 const entry = (
   id: Exclude<ChatBackgroundId, 'none'>,
   label: string,
+  mobileLabel: string,
   bubbleGradient: Record<ChatBackgroundDevice, ChatBubbleGradient>
 ): ChatBackgroundOption => ({
   id,
   label,
+  mobileLabel,
   pc: `/chat-backgrounds/${id}-pc.png`,
   mobile: `/chat-backgrounds/${id}-mobile.jpg`,
   thumb: `/chat-backgrounds/${id}-pc.png`,
@@ -58,7 +62,7 @@ const entry = (
 export const CHAT_BACKGROUNDS: ChatBackgroundOption[] = [
   { id: 'none', label: 'Plain', pc: null, mobile: null, thumb: null, bubbleGradient: null },
 
-  entry('lavender-cottage', 'Lavender Cottage', {
+  entry('lavender-cottage', 'Lavender Cottage', 'Moonlit Blossom', {
     // PC: indigo night, plum flower field, pink clouds, warm window glow
     pc: {
       dark: { sunny: ['#2A1B52', '#3A2368', '#5A2A6E'], you: ['#8F2E7E', '#B23C8C', '#CC5A6E'], youText: '#FFFFFF' },
@@ -71,7 +75,7 @@ export const CHAT_BACKGROUNDS: ChatBackgroundOption[] = [
     },
   }),
 
-  entry('moonlit-window', 'Moonlit Window', {
+  entry('moonlit-window', 'Moonlit Window', 'Bougainvillea Bloom', {
     // PC: deep blue room, neon cyan curtains, violet skyline, magenta glow
     pc: {
       dark: { sunny: ['#12255C', '#2A1A6B', '#5A1A6A'], you: ['#0E7C9A', '#4C3FD0', '#B02A8C'], youText: '#FFFFFF' },
@@ -84,7 +88,7 @@ export const CHAT_BACKGROUNDS: ChatBackgroundOption[] = [
     },
   }),
 
-  entry('sakura-skyline', 'Sakura Skyline', {
+  entry('sakura-skyline', 'Sakura Skyline', 'Lilac Blossom Sky', {
     // PC: twilight blue, sakura pink and violet clouds
     pc: {
       dark: { sunny: ['#1E2A6A', '#4A2A7A', '#7A2A62'], you: ['#C23A86', '#8A3FC4', '#4A58D8'], youText: '#FFFFFF' },
@@ -97,7 +101,7 @@ export const CHAT_BACKGROUNDS: ChatBackgroundOption[] = [
     },
   }),
 
-  entry('violet-dusk', 'Violet Dusk', {
+  entry('violet-dusk', 'Violet Dusk', 'Pastel Seaside', {
     // PC: deep violet sky, magenta clouds, peach horizon
     pc: {
       dark: { sunny: ['#2E1068', '#4A1A82', '#7A1F7A'], you: ['#6A2FD0', '#A02FB8', '#D0507A'], youText: '#FFFFFF' },
@@ -110,7 +114,7 @@ export const CHAT_BACKGROUNDS: ChatBackgroundOption[] = [
     },
   }),
 
-  entry('lavender-meadow', 'Lavender Meadow', {
+  entry('lavender-meadow', 'Lavender Meadow', 'Golden Asters', {
     // PC: lavender blooms, pink clouds, golden sunrise
     pc: {
       dark: { sunny: ['#281F63', '#43297C', '#6B3470'], you: ['#6F46D8', '#A83FA8', '#BE6A38'], youText: '#FFFFFF' },
@@ -139,6 +143,7 @@ export const getDeviceChatBackgrounds = (
 ): ChatBackgroundOption[] =>
   CHAT_BACKGROUNDS.map((option) => ({
     ...option,
+    label: device === 'mobile' ? (option.mobileLabel ?? option.label) : option.label,
     thumb: device === 'pc' ? option.pc : option.mobile,
   }));
 
