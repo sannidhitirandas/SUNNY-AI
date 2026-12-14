@@ -33,6 +33,8 @@ export type LiquidNavbarProps = {
   compact?: boolean
   /** soft synthesized "plip" on tap (no audio files) */
   sound?: boolean
+  /** Remove the navbar from keyboard navigation while it is visually hidden. */
+  hidden?: boolean
   className?: string
   style?: React.CSSProperties
 }
@@ -165,11 +167,11 @@ const NIMBUS_CSS = `
    Do not add a second ::before oval on the selected item. */
 .nimbus-nav.sunny-liquid-navbar .nimbus-item:first-of-type { margin-left: 0; }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item:last-of-type { margin-right: 0; }
-.nimbus-nav.sunny-liquid-navbar .nimbus-item:focus,
-.nimbus-nav.sunny-liquid-navbar .nimbus-item:focus-visible { outline: none; }
-.nimbus-nav.sunny-liquid-navbar .nimbus-item:not([aria-current="page"]):focus-visible {
-  outline: 2px solid rgba(199, 174, 255, .6);
+.nimbus-nav.sunny-liquid-navbar .nimbus-item:focus { outline: none; }
+.nimbus-nav.sunny-liquid-navbar .nimbus-item:focus-visible {
+  outline: 2px solid rgba(199, 174, 255, .82);
   outline-offset: -3px;
+  box-shadow: 0 0 0 2px rgba(18, 5, 31, .72);
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-label {
   display: inline-block;
@@ -213,6 +215,21 @@ const NIMBUS_CSS = `
     max-width: 8rem;
     margin-left: 6px;
     overflow: visible;
+  }
+}
+/* Keep the selected label from pushing the pill beyond very narrow phone screens. */
+@media (max-width: 380px) {
+  .nimbus-nav.sunny-liquid-navbar {
+    max-width: calc(100vw - 16px);
+    padding-inline: 4px;
+  }
+  .nimbus-nav.sunny-liquid-navbar .nimbus-item { padding-inline: 7px; }
+  .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] .nimbus-label {
+    max-width: clamp(3.5rem, 20vw, 4.75rem);
+    margin-left: 4px;
+    font-size: 12px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -342,6 +359,7 @@ export function LiquidNavbar({
   tone = "light",
   compact,
   sound = false,
+  hidden = false,
   className,
   style,
 }: LiquidNavbarProps) {
@@ -360,6 +378,17 @@ export function LiquidNavbar({
   const dark = tone === "dark" ? 1 : 0
   const darkRef = React.useRef(dark)
   darkRef.current = dark
+
+  // A hidden dock must not retain keyboard focus after a tab switch or keyboard reveal.
+  React.useEffect(() => {
+    if (!hidden) return
+    const nav = navRef.current
+    const focused = document.activeElement
+    if (nav && focused && nav.contains(focused)) {
+      const focusedElement = focused as HTMLElement
+      focusedElement.blur()
+    }
+  }, [hidden])
 
   /* ---- drawing ---- */
   const draw = React.useCallback(() => {
@@ -659,6 +688,7 @@ export function LiquidNavbar({
       data-compact={compact === undefined ? undefined : String(compact)}
       data-refract={refract ? "on" : "off"}
       aria-label="Main"
+      aria-hidden={hidden || undefined}
       onKeyDown={onKeyDown}
       onTransitionEnd={(e) => {
         // labels finished opening/closing: re-measure once so the drop lands exactly on the final layout
@@ -687,6 +717,7 @@ export function LiquidNavbar({
           ref: (el: HTMLElement | null) => { itemRefs.current[i] = el },
           className: "nimbus-item",
           "aria-current": i === current ? ("page" as const) : undefined,
+          tabIndex: hidden ? -1 : undefined,
           onClick: () => select(i),
         }
         const content = (

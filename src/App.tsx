@@ -551,6 +551,7 @@ export function App() {
 <LiquidNavbar
   tone="dark"
   compact={false}
+  hidden={hideNavBar}
   active={(['home', 'chat', 'memories', 'settings'] as Tab[]).indexOf(activeTab)}
   className={`sunny-liquid-navbar ${
     hideNavBar ? 'sunny-liquid-navbar--hidden' : ''
