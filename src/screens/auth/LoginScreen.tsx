@@ -214,7 +214,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             opacity: 0.45;
           }
         }
-      `}
+      
         /* Pastel glass refresh: keep the existing auth flow and motion intact. */
         .login-screen { background: radial-gradient(ellipse at 12% 8%,#FCE7F3 0%,transparent 42%),radial-gradient(ellipse at 88% 18%,#DBEAFE 0%,transparent 38%),linear-gradient(145deg,#F8F4FF 0%,#FDF2F8 52%,#EEF2FF 100%); }
         .login-card { background:rgba(255,255,255,.76); border-color:rgba(167,139,250,.32); box-shadow:0 24px 64px -30px rgba(91,65,130,.28),inset 0 1px 0 rgba(255,255,255,.92); }
@@ -234,9 +234,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
         .login-screen > .sunny-auth-shell > .mt-6 button { color:#8058B5!important; }
         .login-screen .login-sparkle { background:#B69AE8; box-shadow:0 0 10px rgba(182,154,232,.45); }
         .login-screen .login-halo { background:radial-gradient(circle,rgba(196,181,253,.26),rgba(249,168,212,.08) 48%,transparent 72%); }
-        @media(max-width:480px){ .login-screen .sunny-auth-shell{padding-left:1rem;padding-right:1rem;padding-top:2rem;padding-bottom:2rem;} .login-card{border-radius:1.4rem;} }
-
-      </style>
+        @media(max-width:480px){ .login-screen .sunny-auth-shell{padding-left:1rem;padding-right:1rem;padding-top:2rem;padding-bottom:2rem;} .login-card{border-radius:1.4rem;} }`}</style>
 
       {SPARKLES.map((sparkle, index) => (
         <span
