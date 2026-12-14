@@ -170,6 +170,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           background:rgba(255,255,255,.78) !important;
           box-shadow:0 17px 36px rgba(101,78,127,.13) !important;
         }
+        .sunny-home-screen .sunny-home-action-card > span:not(.sunny-home-action-icon) { color:#3E2D4D !important; }
+        .sunny-home-screen .sunny-home-action-card > span:not(.sunny-home-action-icon) span { color:#83748F !important; }
         .sunny-home-screen .sunny-home-action-card .sunny-home-action-title { color:#3E2D4D !important; }
         .sunny-home-screen .sunny-home-action-card .sunny-home-action-copy { color:#83748F !important; }
         .sunny-home-screen .sunny-home-action-icon {
@@ -244,6 +246,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           color:#8F69C5 !important;
           background:linear-gradient(145deg,#F2E8FF,#EAEAFF) !important;
         }
+        .sunny-home-screen .sunny-recent-card span { color:#907FA0 !important; }
+        .sunny-home-screen .sunny-recent-card p { color:#71627F !important; }
         .sunny-home-screen .sunny-recent-label { color:#907FA0 !important; }
         .sunny-home-screen .sunny-recent-preview { color:#473653 !important; }
         .sunny-home-screen button:focus-visible,
