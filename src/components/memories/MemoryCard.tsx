@@ -75,7 +75,7 @@ export const MemoryCard: React.FC<MemoryCardProps> = ({
           <button
             type="button"
             onClick={() => onEdit(memory)}
-            className="sunny-memory-edit-button flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all active:scale-95"
+            className="sunny-memory-edit-button flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all active:scale-95"
           >
             <Pencil size={13} />
             <span>Edit</span>
