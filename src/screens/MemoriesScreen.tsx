@@ -226,6 +226,7 @@ export const MemoriesScreen: React.FC = () => {
             <Search size={16} className="absolute left-3.5 text-[#AA92CC]" />
             <input
               type="text"
+              aria-label="Search saved memories"
               placeholder="Search memories..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -235,7 +236,8 @@ export const MemoriesScreen: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSearchQuery('')}
-                className="absolute right-3 text-[#AA92CC] hover:text-white"
+                className="absolute right-2 flex h-11 w-11 items-center justify-center rounded-full text-[#AA92CC] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A978C8]"
+                aria-label="Clear memory search"
               >
                 <X size={15} />
               </button>
@@ -251,6 +253,7 @@ export const MemoriesScreen: React.FC = () => {
                   key={item.value}
                   type="button"
                   onClick={() => setSelectedCategory(item.value)}
+                  aria-pressed={isSelected}
                   className={`sunny-memory-filter-chip px-3 py-1 rounded-full text-xs font-medium whitespace-nowrap border transition-colors cursor-pointer shrink-0 ${
                     isSelected
                       ? 'border-[#E879F9]/55 bg-[#E879F9]/15 text-[#E879F9] shadow-[0_4px_16px_rgba(217,70,239,.08)]'
