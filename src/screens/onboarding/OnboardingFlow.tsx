@@ -182,7 +182,7 @@ const OnboardingStyles: React.FC = () => (
       .ob-step, .ob-halo, .ob-progress-fill { animation: none !important; }
       .ob-sparkle { animation: none !important; opacity: 0.45; }
     }
-  `}
+  
     /* Soft daytime palette across onboarding; step logic and consent choices stay unchanged. */
     .ob-screen { color:#34234D; background:radial-gradient(ellipse at 12% 8%,#FCE7F3 0%,transparent 42%),radial-gradient(ellipse at 88% 18%,#DBEAFE 0%,transparent 38%),linear-gradient(145deg,#F8F4FF 0%,#FDF2F8 52%,#EEF2FF 100%); }
     .sunny-onboarding-shell h1,.sunny-onboarding-shell h2,.sunny-onboarding-shell p { color:#514064!important; text-shadow:none!important; }
@@ -196,9 +196,7 @@ const OnboardingStyles: React.FC = () => (
     .sunny-onboarding-shell [class*="border-[#4A2A73]"] { border-color:rgba(167,139,250,.28)!important; }
     .sunny-onboarding-shell [class*="bg-[#1E0B33]"] { background:rgba(255,255,255,.74)!important; }
     .sunny-onboarding-shell [class*="text-white"] { color:#45345D!important; }
-    @media(max-width:480px){.sunny-onboarding-shell{padding-left:1rem;padding-right:1rem;}.sunny-onboarding-shell h2{font-size:1.65rem;line-height:1.2;}}
-
-      </style>
+    @media(max-width:480px){.sunny-onboarding-shell{padding-left:1rem;padding-right:1rem;}.sunny-onboarding-shell h2{font-size:1.65rem;line-height:1.2;}}`}</style>
 );
 
 const SunnyHero: React.FC = () => (
