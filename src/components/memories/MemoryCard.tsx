@@ -83,7 +83,7 @@ export const MemoryCard: React.FC<MemoryCardProps> = ({
           <button
             type="button"
             onClick={handleDelete}
-            className="sunny-memory-delete-button flex min-h-9 cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all active:scale-95"
+            className="sunny-memory-delete-button flex min-h-11 min-w-11 cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-semibold transition-all active:scale-95"
           >
             <Trash2 size={13} />
             <span>Delete</span>
