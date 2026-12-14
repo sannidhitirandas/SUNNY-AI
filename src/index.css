@@ -2324,3 +2324,123 @@ iframe {
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent;
 }
+
+
+/* Memories — pastel glass vault, aligned with the refreshed Home, Chat and dock. */
+.sunny-memories-topbar { padding-inline:.15rem; }
+.sunny-memory-hero-glass {
+  border-color:rgba(220,197,255,.34) !important;
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(226,177,255,.32),transparent 36%),
+    radial-gradient(ellipse at 8% 100%,rgba(155,151,255,.20),transparent 42%),
+    linear-gradient(125deg,rgba(89,62,126,.96),rgba(53,39,91,.96) 54%,rgba(65,48,102,.94)) !important;
+  box-shadow:0 20px 55px rgba(40,22,67,.18),inset 0 1px 0 rgba(255,255,255,.38) !important;
+}
+.sunny-memory-hero-glass .sunny-memory-glow { background:rgba(244,190,255,.24) !important; }
+.sunny-memory-hero-glass h2 { color:#FFFaff !important; text-wrap:balance; }
+.sunny-memory-hero-glass p,
+.sunny-memory-hero-glass span { color:rgba(250,244,255,.86); }
+.sunny-memory-count-glass {
+  border-color:rgba(255,255,255,.3) !important;
+  background:rgba(255,255,255,.16) !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 10px 28px rgba(35,20,59,.12);
+  backdrop-filter:blur(18px);
+}
+.sunny-memory-count-glass p { color:#fff !important; }
+.sunny-memory-count-glass > div:first-child { background:rgba(255,255,255,.2) !important;color:#fff !important; }
+.sunny-memory-search-glass input {
+  border:1px solid rgba(178,151,211,.4) !important;
+  background:rgba(255,255,255,.72) !important;
+  color:#332347 !important;
+  box-shadow:0 8px 24px rgba(63,42,89,.07),inset 0 1px 0 rgba(255,255,255,.8) !important;
+  backdrop-filter:blur(16px);
+}
+.sunny-memory-search-glass input::placeholder { color:#88799C !important; }
+.sunny-memory-search-glass input:focus {
+  border-color:rgba(171,119,211,.72) !important;
+  box-shadow:0 0 0 3px rgba(185,144,224,.18),0 10px 28px rgba(63,42,89,.08) !important;
+}
+.sunny-memory-filter-chip {
+  border-color:rgba(154,127,186,.28) !important;
+  background:rgba(255,255,255,.58) !important;
+  color:#685578 !important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.68);
+}
+.sunny-memory-filter-chip:hover { border-color:rgba(166,112,204,.55) !important;background:rgba(255,255,255,.82) !important;color:#49335F !important; }
+.sunny-memory-filters button.sunny-memory-filter-chip[class*="border-[#E879F9]"] {
+  border-color:rgba(167,116,208,.65) !important;
+  background:linear-gradient(135deg,rgba(220,197,255,.72),rgba(248,208,239,.72)) !important;
+  color:#57366F !important;
+  box-shadow:0 5px 16px rgba(143,104,183,.12),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.sunny-memory-deck-glass .sunny-memory-deck-counter { color:#9164B5; }
+.sunny-memory-deck-glass .sunny-memory-deck-counter span { color:#93869F; }
+.sunny-memory-deck-glass .sunny-memory-deck-sheet {
+  border-color:rgba(163,139,190,.34);
+  background:linear-gradient(145deg,rgba(242,232,252,.92),rgba(226,215,243,.92));
+  box-shadow:0 16px 30px rgba(65,43,88,.10);
+}
+.sunny-memory-deck-glass .sunny-memory-deck-sheet-back { background:linear-gradient(145deg,#E8DDF4,#D9CBEA); }
+.sunny-memory-deck-glass .sunny-memory-deck-sheet-middle { background:linear-gradient(145deg,#F3EAF9,#E4D9F1); }
+.sunny-memory-deck-glass .sunny-memory-card-surface,
+.sunny-memory-deck-glass .sunny-memory-card {
+  border:1px solid rgba(164,139,190,.34) !important;
+  background:
+    radial-gradient(ellipse at 100% 0%,rgba(226,184,245,.23),transparent 43%),
+    linear-gradient(145deg,rgba(255,255,255,.97),rgba(248,243,253,.96)) !important;
+  color:#352644 !important;
+  box-shadow:0 20px 46px rgba(65,43,88,.12),inset 0 1px 0 rgba(255,255,255,.96) !important;
+}
+.sunny-memory-card-surface h3 { color:#38264D !important; }
+.sunny-memory-card-surface p { color:#685A78 !important; }
+.sunny-memory-card-surface .border-t { border-color:rgba(105,78,132,.14) !important; }
+.sunny-memory-card-surface .sunny-memory-edit-button {
+  border-color:rgba(151,118,180,.24) !important;
+  background:linear-gradient(135deg,#EDE3F6,#E4D9F1) !important;
+  color:#583C70 !important;
+}
+.sunny-memory-card-surface .sunny-memory-delete-button {
+  border-color:rgba(207,118,145,.22) !important;
+  background:rgba(255,226,235,.72) !important;
+  color:#A84E68 !important;
+}
+.sunny-memory-card-surface .sunny-memory-edit-button:hover { background:#E3D5F0 !important; }
+.sunny-memory-card-surface .sunny-memory-delete-button:hover { background:#FAD9E3 !important; }
+.sunny-memory-controls-glass .sunny-memory-deck-control {
+  border-color:rgba(158,127,190,.34);
+  background:rgba(255,255,255,.76);
+  color:#8056A3;
+  box-shadow:0 5px 16px rgba(65,43,88,.08),inset 0 1px 0 rgba(255,255,255,.9);
+}
+.sunny-memory-controls-glass .sunny-memory-deck-control:hover { background:#F1E8F8;border-color:rgba(153,108,190,.62); }
+.sunny-memory-controls-glass .sunny-memory-deck-progress span { background:rgba(145,116,170,.25); }
+.sunny-memory-controls-glass .sunny-memory-deck-progress span.is-active { background:#A77ACB; }
+.sunny-memory-modal { background:rgba(39,25,55,.48) !important; }
+.sunny-memory-modal-panel {
+  border-color:rgba(180,153,207,.38) !important;
+  background:linear-gradient(145deg,rgba(255,255,255,.98),rgba(247,241,252,.98)) !important;
+  box-shadow:0 28px 90px rgba(35,20,52,.3),inset 0 1px 0 #fff !important;
+}
+.sunny-memory-modal-panel h2 { color:#38264D !important; }
+.sunny-memory-modal-panel p,.sunny-memory-modal-panel label { color:#6C5C7C !important; }
+.sunny-memory-modal-panel input,.sunny-memory-modal-panel textarea {
+  border-color:rgba(151,121,177,.34) !important;
+  background:rgba(255,255,255,.9) !important;
+  color:#352644 !important;
+}
+.sunny-memory-modal-panel button:focus-visible,
+.sunny-memories-screen button:focus-visible,
+.sunny-memory-search-glass input:focus-visible { outline-color:#9A70C0 !important; }
+:root[data-theme='sunny-dark'] .sunny-memory-hero-glass {
+  background:
+    radial-gradient(ellipse at 88% 8%,rgba(226,177,255,.18),transparent 36%),
+    linear-gradient(125deg,rgba(67,47,94,.96),rgba(37,25,59,.96) 54%,rgba(48,34,73,.96)) !important;
+}
+@media (max-width:520px) {
+  .sunny-memory-hero-glass { padding:1.15rem !important; border-radius:24px !important; }
+  .sunny-memory-hero-glass h2 { font-size:1.7rem; line-height:1.2; }
+  .sunny-memory-deck-glass .sunny-memory-card { min-height:15rem; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .sunny-memory-count-glass,.sunny-memory-filter-chip,.sunny-memory-deck-control { transition:none !important; }
+}
