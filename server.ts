@@ -1497,8 +1497,11 @@ app.post(
           process.env.GEMINI_API_KEY !==
             'YOUR_GEMINI_API_KEY'
       );
+      // OpenRouter is currently a vision fallback, not a general text-chat provider.
+      // Allow it to satisfy provider validation only when this request includes an image.
+      const hasOpenRouter = Boolean(process.env.OPENROUTER_API_KEY?.trim());
 
-      if (!hasGroq && !hasGemini) {
+      if (!hasGroq && !hasGemini && !(hasImageAttachment && hasOpenRouter)) {
         return res.status(503).json({
           success: false,
           error:
