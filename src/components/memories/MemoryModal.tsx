@@ -71,15 +71,16 @@ export const MemoryModal: React.FC<MemoryModalProps> = ({
 
   return (
     <div className="sunny-memory-modal fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#12051F]/80 backdrop-blur-xs">
-      <div className="sunny-memory-modal-panel w-full max-w-md border rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
+      <div role="dialog" aria-modal="true" aria-labelledby="memory-modal-title" className="sunny-memory-modal-panel w-full max-w-md border rounded-3xl shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-200">
         <div className="flex items-center justify-between px-6 py-4 border-b border-[#4A2A73]">
-          <h2 className="text-lg font-bold text-white">
+          <h2 id="memory-modal-title" className="text-lg font-bold text-white">
             {editingMemory ? 'Edit Memory' : 'Add New Memory'}
           </h2>
           <button
             type="button"
             onClick={onClose}
-            className="p-1 rounded-lg text-[#D6C2F2] hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-xl text-[#D6C2F2] hover:text-white hover:bg-white/5 transition-colors cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A978C8]"
+            aria-label="Close memory editor"
           >
             <X size={20} />
           </button>
@@ -110,6 +111,7 @@ export const MemoryModal: React.FC<MemoryModalProps> = ({
                     key={cat.value}
                     type="button"
                     onClick={() => setCategory(cat.value)}
+                    aria-pressed={isSelected}
                     className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors cursor-pointer ${
                       isSelected
                         ? 'bg-[#E879F9]/15 border-[#E879F9] text-[#E879F9] font-bold'
