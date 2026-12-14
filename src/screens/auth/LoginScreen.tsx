@@ -214,7 +214,27 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
             opacity: 0.45;
           }
         }
-      `}</style>
+      
+        /* Pastel glass refresh: keep the existing auth flow and motion intact. */
+        .login-screen { background: radial-gradient(ellipse at 12% 8%,#FCE7F3 0%,transparent 42%),radial-gradient(ellipse at 88% 18%,#DBEAFE 0%,transparent 38%),linear-gradient(145deg,#F8F4FF 0%,#FDF2F8 52%,#EEF2FF 100%); }
+        .login-card { background:rgba(255,255,255,.76); border-color:rgba(167,139,250,.32); box-shadow:0 24px 64px -30px rgba(91,65,130,.28),inset 0 1px 0 rgba(255,255,255,.92); }
+        .login-hero h1 { color:#34234D!important; text-shadow:none!important; }
+        .login-hero p { color:#6D5B83!important; text-shadow:none!important; }
+        .login-card label { color:#45345D!important; text-shadow:none!important; }
+        .login-card .sunny-app-field { color:#34234D; background:rgba(255,255,255,.88); border-color:rgba(167,139,250,.34); box-shadow:inset 0 1px 2px rgba(75,55,110,.05); }
+        .login-card .sunny-app-field::placeholder { color:#9A8BAE; }
+        .login-card .sunny-app-field:focus { border-color:#A78BFA; box-shadow:0 0 0 3px rgba(167,139,250,.18); }
+        .login-screen .login-cta .sunny-app-button { background:linear-gradient(120deg,#C4B5FD,#E9A8D4)!important; color:#34234D!important; box-shadow:0 10px 24px -12px rgba(139,92,246,.38)!important; }
+        .login-screen .login-cta .sunny-app-button:hover { background:linear-gradient(120deg,#DDD6FE,#FBCFE8)!important; }
+        .login-screen .login-card button:not(.sunny-app-button) { color:#7655A6; }
+        .login-screen .login-card > form > .flex span { color:#8A789F!important; }
+        .login-screen .login-card > form > .flex div { background:#DED5EC!important; }
+        .login-screen .login-card button[ type="button" ] { text-shadow:none; }
+        .login-screen > .sunny-auth-shell > .mt-6 { color:#76658C!important; }
+        .login-screen > .sunny-auth-shell > .mt-6 button { color:#8058B5!important; }
+        .login-screen .login-sparkle { background:#B69AE8; box-shadow:0 0 10px rgba(182,154,232,.45); }
+        .login-screen .login-halo { background:radial-gradient(circle,rgba(196,181,253,.26),rgba(249,168,212,.08) 48%,transparent 72%); }
+        @media(max-width:480px){ .login-screen .sunny-auth-shell{padding-left:1rem;padding-right:1rem;padding-top:2rem;padding-bottom:2rem;} .login-card{border-radius:1.4rem;} }`}</style>
 
       {SPARKLES.map((sparkle, index) => (
         <span

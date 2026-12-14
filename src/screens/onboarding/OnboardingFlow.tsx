@@ -182,7 +182,21 @@ const OnboardingStyles: React.FC = () => (
       .ob-step, .ob-halo, .ob-progress-fill { animation: none !important; }
       .ob-sparkle { animation: none !important; opacity: 0.45; }
     }
-  `}</style>
+  
+    /* Soft daytime palette across onboarding; step logic and consent choices stay unchanged. */
+    .ob-screen { color:#34234D; background:radial-gradient(ellipse at 12% 8%,#FCE7F3 0%,transparent 42%),radial-gradient(ellipse at 88% 18%,#DBEAFE 0%,transparent 38%),linear-gradient(145deg,#F8F4FF 0%,#FDF2F8 52%,#EEF2FF 100%); }
+    .sunny-onboarding-shell h1,.sunny-onboarding-shell h2,.sunny-onboarding-shell p { color:#514064!important; text-shadow:none!important; }
+    .sunny-onboarding-shell h1,.sunny-onboarding-shell h2 { color:#34234D!important; }
+    .sunny-onboarding-choice { background:rgba(255,255,255,.72); border-color:rgba(167,139,250,.3); box-shadow:0 10px 28px -20px rgba(91,65,130,.3); }
+    .sunny-onboarding-choice[aria-pressed="true"] { background:rgba(196,181,253,.32); border-color:#A78BFA; }
+    .sunny-onboarding-quote,.sunny-onboarding-notification-preview,.sunny-onboarding-note { background:rgba(255,255,255,.72)!important; border-color:rgba(167,139,250,.28)!important; box-shadow:0 12px 30px -24px rgba(91,65,130,.28); }
+    .ob-cta .sunny-app-button { background:linear-gradient(120deg,#C4B5FD,#E9A8D4)!important;color:#34234D!important;box-shadow:0 10px 24px -12px rgba(139,92,246,.38)!important; }
+    .ob-cta .sunny-app-button:hover { background:linear-gradient(120deg,#DDD6FE,#FBCFE8)!important; }
+    .sunny-onboarding-shell [class*="text-[#D8CBEF]"],.sunny-onboarding-shell [class*="text-[#D6C2F2]"] { color:#756487!important; }
+    .sunny-onboarding-shell [class*="border-[#4A2A73]"] { border-color:rgba(167,139,250,.28)!important; }
+    .sunny-onboarding-shell [class*="bg-[#1E0B33]"] { background:rgba(255,255,255,.74)!important; }
+    .sunny-onboarding-shell [class*="text-white"] { color:#45345D!important; }
+    @media(max-width:480px){.sunny-onboarding-shell{padding-left:1rem;padding-right:1rem;}.sunny-onboarding-shell h2{font-size:1.65rem;line-height:1.2;}}`}</style>
 );
 
 const SunnyHero: React.FC = () => (
