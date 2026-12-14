@@ -150,10 +150,10 @@ export const MessageComposer: React.FC<MessageComposerProps> = ({ onSend, onVoic
           </div>
         )}
         <div className="sunny-composer flex items-end gap-2 rounded-[27px] border border-[#A78BFA]/35 bg-[#1E0B33]/95 px-2.5 py-2 shadow-[0_10px_35px_rgba(0,0,0,.24)] backdrop-blur-xl transition-all duration-200">
-          <button type="button" onClick={() => void handleAttach()} disabled={disabled || preparingAttachment || sending || files.length >= MAX_FILES} className="mb-0.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#D6C2F2] transition-all hover:bg-[#381A60] hover:text-[#A78BFA] active:scale-90 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Attach files" title="Attach files">
+          <button type="button" onClick={() => void handleAttach()} disabled={disabled || preparingAttachment || sending || files.length >= MAX_FILES} className="mb-0.5 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#D6C2F2] transition-all hover:bg-[#381A60] hover:text-[#A78BFA] active:scale-90 disabled:cursor-not-allowed disabled:opacity-40" aria-label="Attach files" title="Attach files">
             <Paperclip size={18} />
           </button>
-          <textarea ref={textareaRef} value={text} onChange={handleInput} onKeyDown={handleKeyDown} onFocus={onFocus} onBlur={onBlur} placeholder={placeholder} rows={1} maxLength={1000} className="min-h-10 max-h-[120px] flex-1 resize-none bg-transparent px-1 py-2.5 text-base leading-6 text-white outline-none placeholder:text-[#AA92CC] focus:outline-none" />
+          <textarea ref={textareaRef} value={text} onChange={handleInput} onKeyDown={handleKeyDown} onFocus={onFocus} onBlur={onBlur} placeholder={placeholder} rows={1} maxLength={1000} className="min-h-11 max-h-[120px] flex-1 resize-none bg-transparent px-1 py-2.5 text-base leading-6 text-white outline-none placeholder:text-[#AA92CC] focus:outline-none" />
           {onVoicePress && (
             <button type="button" onPointerDown={(event) => event.preventDefault()} onClick={onVoicePress} disabled={false} className="mb-0.5 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#D6C2F2] transition-all hover:bg-[#381A60] hover:text-[#E879F9] active:scale-90" aria-label="Start voice conversation" title="Talk to Sunny">
               <Mic size={19} strokeWidth={2} />
