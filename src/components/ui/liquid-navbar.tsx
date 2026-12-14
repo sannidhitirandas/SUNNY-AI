@@ -114,64 +114,67 @@ const NIMBUS_CSS = `
 @media (max-width:520px){.nimbus-nav:not([data-compact="false"]) .nimbus-item{padding:0 13px}.nimbus-nav:not([data-compact="false"]) .nimbus-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (prefers-reduced-motion:reduce){.nv-ico svg,.nv-ico::before,.nv-ico::after,.nv-door{animation:none!important;transition:none}}
 
-/* Sunny theme + fixed, active-pill navigation */
+/* Sunny pastel-glass navigation: shared visual language for Home + Chat. */
 .nimbus-nav.sunny-liquid-navbar {
-  --n-tint: rgba(23, 16, 44, .88);
-  /* Use the app's UI font so labels never fall back to a serif on some phones */
-  font-family: var(--sunny-ui-font, "Plus Jakarta Sans"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --n-tint: rgba(43, 27, 67, .76);
+  --n-fg: #FBF8FF;
+  --n-fg-soft: rgba(245, 237, 255, .72);
+  --n-rim: rgba(221, 198, 255, .34);
   box-sizing: border-box;
   display: flex;
   flex-wrap: nowrap;
+  align-items: center;
+  justify-content: center;
   width: max-content;
   min-width: 0;
-  gap: 1px;
-  padding: 5px;
+  max-width: calc(100vw - 24px);
+  gap: 2px;
+  padding: 6px;
   overflow: visible;
-  --n-fg: #F7F2FF;
-  --n-fg-soft: rgba(247, 242, 255, .68);
-  --n-rim: rgba(255, 216, 77, .34);
+  font-family: var(--sunny-ui-font, "Plus Jakarta Sans"), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   position: fixed !important;
   left: 50% !important;
   right: auto !important;
   top: auto !important;
   bottom: calc(.85rem + env(safe-area-inset-bottom, 0px)) !important;
   z-index: 99999 !important;
-  max-width: calc(100vw - 20px);
   transform: translateX(-50%);
-  transition: transform .28s ease, opacity .28s ease;
+  border: 1px solid rgba(220, 197, 255, .25);
+  transition: transform .28s ease, opacity .28s ease, background .25s ease, border-color .25s ease;
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-glass {
-  background: rgba(23, 16, 44, .88);
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(205, 176, 255, .22), transparent 52%),
+    linear-gradient(120deg, rgba(54, 35, 78, .94), rgba(31, 20, 49, .92));
   box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.16),
-    0 12px 32px -14px rgba(0,0,0,.72),
-    0 2px 8px rgba(0,0,0,.28);
+    inset 0 1px 1px rgba(255,255,255,.2),
+    inset 0 0 0 1px rgba(225,205,255,.1),
+    0 14px 34px rgba(12,5,25,.38),
+    0 3px 10px rgba(12,5,25,.18);
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item {
   box-sizing: border-box;
-  flex: 0 0 auto;
-  min-width: max-content;
-  padding-inline: 11px;
-  /* No flex gap: a gap would still reserve space next to the collapsed label and push
-     the icon off-center. The label carries its own margin while active instead. */
+  flex: 0 1 auto;
+  min-width: 0;
+  padding-inline: 12px;
   gap: 0;
   white-space: nowrap;
   isolation: isolate;
   overflow: visible;
+  color: var(--n-fg-soft);
+  font-weight: 600;
+  letter-spacing: -.015em;
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item > * {
   position: relative;
   z-index: 1;
 }
-/* The WebGL water canvas (or CSS fallback) is the sole active pill.
-   Do not add a second ::before oval on the selected item. */
-.nimbus-nav.sunny-liquid-navbar .nimbus-item:first-of-type { margin-left: 0; }
-.nimbus-nav.sunny-liquid-navbar .nimbus-item:last-of-type { margin-right: 0; }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item:focus { outline: none; }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item:focus-visible {
-  outline: 2px solid rgba(199, 174, 255, .82);
+  outline: 2px solid #D8B9FF;
   outline-offset: -3px;
-  box-shadow: 0 0 0 2px rgba(18, 5, 31, .72);
+  box-shadow: 0 0 0 3px rgba(24, 12, 39, .78);
+  border-radius: 999px;
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-label {
   display: inline-block;
@@ -183,7 +186,7 @@ const NIMBUS_CSS = `
   transition: max-width .26s ease, margin-left .26s ease, opacity .18s ease;
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] {
-  color: #FFD84D;
+  color: #F0DFFF;
   overflow: visible;
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] .nimbus-label {
@@ -193,16 +196,39 @@ const NIMBUS_CSS = `
   overflow: visible;
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] .nv-ico {
-  color: #FFD84D;
+  color: #F0DFFF;
 }
 .nimbus-nav.sunny-liquid-navbar .nimbus-drop {
   background:
-    radial-gradient(120% 140% at 30% 0%, rgba(255,255,255,.72), rgba(255,255,255,0) 55%),
-    rgba(255,216,77,.34);
+    radial-gradient(120% 140% at 30% 0%, rgba(255,255,255,.78), rgba(255,255,255,0) 55%),
+    linear-gradient(135deg, rgba(196, 160, 255, .78), rgba(229, 170, 226, .68));
   box-shadow:
-    inset 0 1px 1px rgba(255,255,255,.5),
-    inset 0 -2px 6px rgba(255,216,77,.22),
-    0 6px 16px -6px rgba(0,0,0,.42);
+    inset 0 1px 1px rgba(255,255,255,.7),
+    inset 0 -2px 6px rgba(137,91,190,.18),
+    0 6px 18px -6px rgba(15,5,30,.42);
+}
+:root[data-theme='sunny-light'] .nimbus-nav.sunny-liquid-navbar {
+  --n-fg: #38234F;
+  --n-fg-soft: rgba(56, 35, 79, .68);
+  --n-rim: rgba(255,255,255,.92);
+  border-color: rgba(143, 111, 176, .22);
+}
+:root[data-theme='sunny-light'] .nimbus-nav.sunny-liquid-navbar .nimbus-glass {
+  background:
+    radial-gradient(ellipse at 16% 0%, rgba(207, 180, 245, .34), transparent 54%),
+    linear-gradient(120deg, rgba(255,255,255,.92), rgba(246,239,252,.88));
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.98),
+    inset 0 0 0 1px rgba(255,255,255,.65),
+    0 14px 34px rgba(65,42,88,.16),
+    0 3px 10px rgba(65,42,88,.08);
+}
+:root[data-theme='sunny-light'] .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] {
+  color: #563475;
+}
+:root[data-theme='sunny-light'] .nimbus-nav.sunny-liquid-navbar .nimbus-item:focus-visible {
+  outline-color: #8055A8;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.92);
 }
 .nimbus-nav.sunny-liquid-navbar.sunny-liquid-navbar--hidden {
   transform: translate(-50%, calc(100% + 2rem));
@@ -210,26 +236,37 @@ const NIMBUS_CSS = `
   pointer-events: none;
 }
 @media (max-width: 520px) {
-  .nimbus-nav.sunny-liquid-navbar .nimbus-item { padding-inline: 10px; }
-  .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] .nimbus-label {
-    max-width: 8rem;
-    margin-left: 6px;
-    overflow: visible;
-  }
-}
-/* Keep the selected label from pushing the pill beyond very narrow phone screens. */
-@media (max-width: 380px) {
   .nimbus-nav.sunny-liquid-navbar {
-    max-width: calc(100vw - 16px);
-    padding-inline: 4px;
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    justify-content: space-between;
+    gap: 0;
+    padding: 5px;
   }
-  .nimbus-nav.sunny-liquid-navbar .nimbus-item { padding-inline: 7px; }
+  .nimbus-nav.sunny-liquid-navbar .nimbus-item {
+    flex: 1 1 0;
+    justify-content: center;
+    padding-inline: 8px;
+  }
   .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] .nimbus-label {
-    max-width: clamp(3.5rem, 20vw, 4.75rem);
-    margin-left: 4px;
+    max-width: clamp(3.1rem, 18vw, 5.5rem);
+    margin-left: 5px;
     font-size: 12px;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+}
+@media (max-width: 360px) {
+  .nimbus-nav.sunny-liquid-navbar {
+    width: calc(100vw - 16px);
+    max-width: calc(100vw - 16px);
+    padding-inline: 3px;
+  }
+  .nimbus-nav.sunny-liquid-navbar .nimbus-item { padding-inline: 5px; }
+  .nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] .nimbus-label {
+    max-width: 3.2rem;
+    margin-left: 4px;
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -274,12 +311,12 @@ void main(){
  c=mix(vec3(1.),irid,.5*fres)*pa+c*(1.-pa);a=pa+a*(1.-pa);
  float th=lens(dd,11.);
  float cs=caus((p+n.xy*th*18.)*.085,uTime*.9);
- vec3 tint=mix(vec3(1.,.91,.58),vec3(1.,.78,.30),uDark);
+ vec3 tint=mix(vec3(.88,.80,1.),vec3(.72,.58,.96),uDark);
  float rim=dm*(1.-smoothstep(0.,8.,-dd));
  float cres=dm*smoothstep(.12,.55,dot(n.xy,normalize(vec2(.55,.85))))*smoothstep(0.,3.,-dd);
  float body=.5+.5*clamp(-n.y*3.,-1.,1.);
  float da=dm*(.26+.14*body)*(1.-.35*uDark);vec3 dc=mix(tint,vec3(1.),body*.6);
- float la=rim*.1;vec3 lc=mix(vec3(.78,.55,.20),vec3(.98,.72,.22),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
+ float la=rim*.1;vec3 lc=mix(vec3(.68,.52,.88),vec3(.82,.68,1.),uDark);dc=lc*la+dc*da*(1.-la);da=la+da*(1.-la);
  la=clamp(cres*.7+smoothstep(.6,1.,cs)*.28*th*dm,0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
  la=clamp(dm*(spec*1.2+spec2*.5),0.,1.);dc=vec3(1.)*la+dc*(1.-la);da=la+da*(1.-la);
  c=dc+c*(1.-da);a=da+a*(1.-da);
