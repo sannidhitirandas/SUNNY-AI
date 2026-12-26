@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Mic, MicOff, PhoneOff, Volume2, VolumeX, Waves } from 'lucide-react';
+import { ArrowLeft, MessageCircle, Mic, MicOff, Volume2, VolumeX, X } from 'lucide-react';
 import type { ChatMessage } from '@/types/chat';
 
 interface SpeechRecognitionAlternativeLike { transcript: string }
@@ -137,48 +137,41 @@ export const VoiceConversationScreen: React.FC<VoiceConversationScreenProps> = (
     onClose();
   };
 
-  const status = isThinking ? 'Sunny is thinking' : speaking ? 'Sunny is speaking' : listening ? 'Listening to you' : 'Ready when you are';
+  const status = isThinking ? 'Thinking…' : speaking ? 'Speaking…' : listening ? 'Listening…' : 'Tap the mic to talk';
+  const active = isThinking || speaking || listening;
 
   return (
-    <section className="sunny-voice-mode fixed inset-0 z-[100] flex min-h-0 flex-col overflow-hidden text-white" role="dialog" aria-modal="true" aria-label="Voice conversation with Sunny">
+    <section className="sunny-voice-screen fixed inset-0 z-[100] flex min-h-0 flex-col overflow-hidden text-white" role="dialog" aria-modal="true" aria-label="Voice conversation with Sunny">
       <style>{`
-        .sunny-voice-mode { background-color:#10071B; background-image:radial-gradient(ellipse at 8% 8%,rgba(126,64,170,.22) 0%,transparent 38%),radial-gradient(ellipse at 92% 24%,rgba(190,76,154,.13) 0%,transparent 34%),radial-gradient(ellipse at 76% 88%,rgba(91,45,151,.22) 0%,transparent 42%),radial-gradient(ellipse at 18% 76%,rgba(119,64,170,.13) 0%,transparent 38%),linear-gradient(135deg,#10071B 0%,#170A26 48%,#10071B 100%); background-attachment:fixed; }
-        .sunny-voice-orb { background:radial-gradient(circle at 34% 28%,#E9D5FF 0%,#C4B5FD 16%,#8B5CF6 48%,#5B21B6 78%,#32105F 100%); box-shadow:0 0 35px rgba(167,139,250,.35),0 0 100px rgba(139,92,246,.22),inset -12px -16px 30px rgba(35,12,76,.4),inset 8px 8px 24px rgba(255,255,255,.35); }
-        .sunny-voice-orb::before,.sunny-voice-orb::after { content:''; position:absolute; inset:-18px; border:1px solid rgba(196,181,253,.22); border-radius:9999px; }
-        .sunny-voice-orb::after { inset:-36px; border-color:rgba(196,181,253,.11); }
-        .sunny-voice-orb.is-active { animation:sunny-orb-pulse 1.8s ease-in-out infinite; }
-        @keyframes sunny-orb-pulse { 0%,100% { transform:scale(1); box-shadow:0 0 35px rgba(167,139,250,.35),0 0 100px rgba(139,92,246,.22),inset -12px -16px 30px rgba(35,12,76,.4),inset 8px 8px 24px rgba(255,255,255,.35); } 50% { transform:scale(1.055); box-shadow:0 0 55px rgba(196,181,253,.55),0 0 130px rgba(139,92,246,.35),inset -12px -16px 30px rgba(35,12,76,.4),inset 8px 8px 24px rgba(255,255,255,.35); } }
-        .sunny-voice-wave span { display:block; width:3px; border-radius:9px; background:#C4B5FD; animation:sunny-wave .9s ease-in-out infinite alternate; }
-        .sunny-voice-wave span:nth-child(2n) { animation-delay:.18s; } .sunny-voice-wave span:nth-child(3n) { animation-delay:.34s; }
-        @keyframes sunny-wave { from { height:6px; opacity:.45; } to { height:25px; opacity:1; } }
-        .sunny-voice-mode button:focus-visible { outline:2px solid #DDD6FE; outline-offset:4px; }
-        @media (prefers-reduced-motion:reduce) { .sunny-voice-orb.is-active,.sunny-voice-wave span { animation:none; } }
+        .sunny-voice-screen { background:radial-gradient(ellipse at 50% 40%,#3B1766 0%,#25103F 38%,#12051F 80%); }
+        .sunny-glass { display:flex; flex-shrink:0; align-items:center; justify-content:center; border-radius:9999px; border:1px solid rgba(233,213,255,.2); background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04)); box-shadow:inset 0 1px 8px rgba(255,255,255,.12); backdrop-filter:blur(14px); }
+        .sunny-halo { position:absolute; inset:0; background:rgba(139,92,246,.16); border-radius:44% 56% 52% 48% / 52% 45% 55% 48%; }
+        .sunny-pearl { position:relative; width:11rem; height:11rem; border-radius:9999px; border:7px solid rgba(233,213,255,.14); background-clip:padding-box; background-image:radial-gradient(circle at 36% 24%,#fff 0 6%,transparent 30%),radial-gradient(circle at 20% 70%,#67E8F9 0%,transparent 45%),radial-gradient(circle at 82% 62%,#F472B6 0%,transparent 48%),radial-gradient(circle at 55% 95%,#FDE9B8 0%,transparent 35%),linear-gradient(160deg,#F5D0FE,#A78BFA 55%,#7C3AED); box-shadow:0 0 45px rgba(196,181,253,.45),inset 0 0 28px rgba(255,255,255,.65); }
+        .is-active .sunny-pearl { animation:sunny-breathe 2s ease-in-out infinite; }
+        .is-active .sunny-halo { animation:sunny-morph 5s linear infinite; }
+        @keyframes sunny-breathe { 50% { transform:scale(1.06); } }
+        @keyframes sunny-morph { to { transform:rotate(360deg); } }
+        .sunny-voice-screen button:focus-visible { outline:2px solid #DDD6FE; outline-offset:4px; }
+        @media (prefers-reduced-motion:reduce) { .is-active .sunny-pearl,.is-active .sunny-halo { animation:none; } }
       `}</style>
-      <header className="flex items-center justify-between px-5 pt-[max(1.2rem,env(safe-area-inset-top))] pb-4">
-        <button type="button" onClick={close} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[.06] text-[#E9D5FF]" aria-label="Back to chat"><ArrowLeft size={20}/></button>
-        <div className="text-center"><p className="text-[10px] font-bold tracking-[.28em] text-[#C4B5FD]">SUNNY AI</p><p className="mt-1 text-sm font-semibold text-white/90">Voice conversation</p></div>
-        <button type="button" onClick={() => setAutoSpeak((value) => !value)} className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[.06] text-[#D8CCF3]" aria-label={autoSpeak ? 'Turn off voice replies' : 'Turn on voice replies'}>{autoSpeak ? <Volume2 size={19}/> : <VolumeX size={19}/>}</button>
+      <header className="flex items-center justify-between px-6 pt-[max(1.25rem,env(safe-area-inset-top))]">
+        <button type="button" onClick={close} className="sunny-glass h-12 w-12" aria-label="Back to chat"><ArrowLeft size={20}/></button>
+        <button type="button" onClick={() => { if (autoSpeak) stopSpeaking(); setAutoSpeak((value) => !value); }} className="sunny-glass h-12 w-12" aria-label={autoSpeak ? 'Turn off voice replies' : 'Turn on voice replies'}>{autoSpeak ? <Volume2 size={19}/> : <VolumeX size={19}/>}</button>
       </header>
-      <div className="flex flex-1 flex-col items-center justify-center overflow-y-auto px-7 pb-8 text-center">
-        <div className="mb-8 flex items-center gap-2 rounded-full border border-[#B99AFF]/20 bg-[#B99AFF]/[.08] px-4 py-2 text-xs font-medium text-[#E9D5FF]">
-          <span className={`h-2 w-2 rounded-full ${isThinking || speaking || listening ? 'bg-[#C4B5FD] shadow-[0_0_12px_#C4B5FD]' : 'bg-[#9D8ABF]'}`}/>
-          {status}
+      <div className="flex min-h-0 flex-1 flex-col items-center overflow-y-auto px-8 text-center">
+        <p className="mt-6 text-base text-white/90" aria-live="polite">{status}</p>
+        <div className={`relative my-auto flex h-64 w-64 shrink-0 items-center justify-center ${active ? 'is-active' : ''}`} aria-hidden="true">
+          <div className="sunny-halo"/>
+          <div className="sunny-pearl"/>
         </div>
-        <div className="relative mb-12 flex h-64 w-64 items-center justify-center">
-          <div className={`sunny-voice-orb relative h-40 w-40 rounded-full ${isThinking || speaking || listening ? 'is-active' : ''}`}>
-            <div className="absolute inset-0 flex items-center justify-center"><Waves size={43} strokeWidth={1.35} className="text-white/90"/></div>
-          </div>
+        <p className="mb-8 max-w-xs text-lg leading-relaxed text-[#D6C2F2]" role={error ? 'alert' : undefined}>{error || transcript || 'Talk to me about anything. I’m here to listen.'}</p>
+      </div>
+      <div className="flex items-center justify-center gap-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
+        <button type="button" onClick={close} className="sunny-glass h-12 w-12" aria-label="Open chat"><MessageCircle size={20}/></button>
+        <div className="sunny-glass h-[92px] w-[92px]">
+          <button type="button" disabled={isThinking} onClick={listening ? stopListening : () => { stopSpeaking(); startListening(); }} className={`sunny-glass h-[68px] w-[68px] disabled:opacity-50 ${listening ? '!bg-none !bg-[#E9D5FF] text-[#32105F]' : ''}`} aria-label={listening ? 'Stop listening' : 'Start speaking'}>{listening ? <MicOff size={28}/> : <Mic size={28}/>}</button>
         </div>
-        <p className="max-w-sm text-xl font-semibold tracking-tight text-white">{isThinking ? 'Give me a moment…' : speaking ? 'I’m right here.' : listening ? 'I’m listening.' : 'Talk to me, anytime.'}</p>
-        <p className="mt-2 min-h-6 max-w-sm text-sm leading-relaxed text-[#D6C2F2]">{transcript || (error ? error : 'A quiet space to talk things through, hands-free.')}</p>
-        {error && <button type="button" onClick={() => { setError(''); startListening(); }} className="mt-3 text-xs font-semibold text-[#D8B4FE] underline underline-offset-4">Try microphone again</button>}
-        <div className="mt-12 flex items-center gap-7">
-          <button type="button" onClick={() => { stopListening(); stopSpeaking(); }} className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-white/[.06] text-[#D8CCF3]" aria-label="Stop audio"><VolumeX size={19}/></button>
-          <button type="button" disabled={isThinking} onClick={listening ? stopListening : startListening} className={`flex h-[76px] w-[76px] items-center justify-center rounded-full border border-[#D8B4FE]/40 shadow-[0_0_35px_rgba(139,92,246,.28)] transition-all active:scale-95 disabled:cursor-wait disabled:opacity-50 ${listening ? 'bg-[#F0ABFC] text-[#32105F]' : 'bg-gradient-to-br from-[#A78BFA] to-[#6D28D9] text-white'}`} aria-label={listening ? 'Stop listening' : 'Start speaking'}>{listening ? <MicOff size={28}/> : <Mic size={28}/>}</button>
-          <button type="button" onClick={close} className="flex h-12 w-12 items-center justify-center rounded-full border border-[#F0ABFC]/20 bg-[#F0ABFC]/[.08] text-[#F0ABFC]" aria-label="End voice conversation"><PhoneOff size={19}/></button>
-        </div>
-        <div className="sunny-voice-wave mt-7 flex h-7 items-center justify-center gap-1" aria-hidden="true">{Array.from({length:9},(_,i)=><span key={i}/>)}</div>
-        <p className="mt-2 text-[10px] font-medium tracking-[.14em] text-[#8F80AD]">YOUR VOICE STAYS IN THIS CONVERSATION</p>
+        <button type="button" onClick={listening || speaking ? () => { recognitionRef.current?.abort(); setListening(false); stopSpeaking(); } : close} className="sunny-glass h-12 w-12" aria-label={listening || speaking ? 'Stop audio' : 'End voice conversation'}><X size={21}/></button>
       </div>
     </section>
   );
