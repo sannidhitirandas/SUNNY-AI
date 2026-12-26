@@ -1,6 +1,6 @@
 import { ChatMessage } from '@/types/chat';
-import { BookmarkPlus, Check, Copy, FileText, MoreHorizontal } from 'lucide-react';
-import React, { useRef, useState } from 'react';
+import { BookmarkPlus, Check, Copy, FileText, MoreHorizontal, RotateCcw, Square, Volume2 } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SunnyLogo } from '../brand/SunnyLogo';
 
 interface MessageBubbleProps {
@@ -19,6 +19,7 @@ const formatSize = (bytes: number) => {
 
 const MessageBubbleBase: React.FC<MessageBubbleProps> = ({
   message,
+  onRetry,
   onSaveAsMemory,
   isFirstInGroup = true,
   isLastInGroup = true,
@@ -29,6 +30,22 @@ const MessageBubbleBase: React.FC<MessageBubbleProps> = ({
   const [copied, setCopied] = useState(false);
   const longPressTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const longPressTriggered = useRef(false);
+
+  const [reading, setReading] = useState(false);
+  const readingRef = useRef(false);
+  const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window;
+  useEffect(() => () => { if (readingRef.current) window.speechSynthesis.cancel(); }, []);
+
+  const toggleRead = () => {
+    const wasReading = reading;
+    window.speechSynthesis.cancel();
+    readingRef.current = !wasReading;
+    setReading(!wasReading);
+    if (wasReading) return;
+    const utterance = new SpeechSynthesisUtterance(message.content);
+    utterance.onend = utterance.onerror = () => { readingRef.current = false; setReading(false); };
+    window.speechSynthesis.speak(utterance);
+  };
 
   const formatTime = (isoString: string) => {
     try {
@@ -125,6 +142,20 @@ const MessageBubbleBase: React.FC<MessageBubbleProps> = ({
         }}
       >
         <p className="whitespace-pre-wrap break-words text-base leading-6 text-white">{message.content}</p>
+        {message.content && (canSpeak || onRetry) && (
+          <div className="mt-2 flex items-center gap-2">
+            {canSpeak && (
+              <button type="button" onClick={toggleRead} aria-label={reading ? 'Stop reading' : 'Read aloud'} title={reading ? 'Stop reading' : 'Read aloud'} className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#E9D5FF] hover:bg-white/20">
+                {reading ? <Square size={14} /> : <Volume2 size={16} />}
+              </button>
+            )}
+            {onRetry && (
+              <button type="button" onClick={() => onRetry(message.id)} aria-label="Retry reply" title="Retry" className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/10 text-[#E9D5FF] hover:bg-white/20">
+                <RotateCcw size={16} />
+              </button>
+            )}
+          </div>
+        )}
         <div className="mt-1 flex items-center justify-between gap-3 text-[10px] text-white/85">
           {isLastInGroup ? <span>{formatTime(message.createdAt)}</span> : <span />}
           <div className="flex items-center gap-1.5">
@@ -184,6 +215,7 @@ export const MessageBubble = React.memo(
   MessageBubbleBase,
   (prev, next) =>
     prev.message === next.message &&
+    prev.onRetry === next.onRetry &&
     Boolean(prev.onSaveAsMemory) === Boolean(next.onSaveAsMemory) &&
     prev.isFirstInGroup === next.isFirstInGroup &&
     prev.isLastInGroup === next.isLastInGroup
