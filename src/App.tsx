@@ -509,7 +509,7 @@ export function App() {
           }
         : undefined}
     >
-      <main className={`sunny-app-main flex-1 min-h-0 flex flex-col overflow-hidden ${activeTab === 'chat' ? 'pb-0' : 'pb-24'}`}>
+      <main className="sunny-app-main flex-1 min-h-0 flex flex-col overflow-hidden">
         {activeTab === 'home' && (
           <HomeScreen
             onNavigateToTab={(tab) => handleTabChange(tab)}
