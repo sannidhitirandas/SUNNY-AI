@@ -852,3 +852,14 @@
 :root .nimbus-nav.sunny-liquid-navbar .nimbus-item:not([aria-current="page"]) {
   color: #E4D7FA;
 }
+/* "Your Sunny, your way" gradient with extra pink (dark theme) */
+:root:not([data-theme='sunny-light']) :is(
+  .sunny-app-shell, .sunny-home-screen, .sunny-memories-screen, .sunny-settings-screen,
+  .sunny-chat-ui, .sunny-voice-screen, .sunny-subscreen, .sunny-auth-screen,
+  .sunny-onboarding, .sunny-prehome-video-backdrop
+) {
+  background:
+    radial-gradient(circle at 95% 0%, rgba(232,121,249,.34), transparent 48%),
+    radial-gradient(ellipse at 0% 100%, rgba(244,114,182,.18), transparent 50%),
+    linear-gradient(135deg, #381A60 0%, #1A0A2E 55%, #12051F 100%) !important;
+}
