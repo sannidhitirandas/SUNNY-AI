@@ -28,6 +28,7 @@ interface ChatContextType {
   setActiveIntent: (intent: StarterIntent) => Promise<void>;
   sendMessage: (content: string, files?: File[]) => Promise<void>;
   retryMessage: (id: string) => Promise<void>;
+  regenerateReply: (id: string) => Promise<void>;
   clearChat: () => Promise<void>;
   enterChat: (entry: ChatEntrySource) => Promise<void>;
 }
@@ -324,6 +325,16 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
     await sendMessage(target.content);
   };
 
+  // Ask again for the latest reply: drop the question and answer, then resend the question.
+  const regenerateReply = async (id: string) => {
+    const list = messagesRef.current;
+    const index = list.findIndex((m) => m.id === id);
+    const question = list[index - 1];
+    if (isThinking || question?.role !== 'user') return;
+    updateMessages(list.slice(0, index - 1));
+    await sendMessage(question.content);
+  };
+
   const clearChat = async () => {
     await chatService.clearMessages('default-session');
     const fresh = await chatService.getMessagesPage('default-session', { limit: 50 });
@@ -346,6 +357,7 @@ export const ChatProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setActiveIntent,
         sendMessage,
         retryMessage,
+        regenerateReply,
         clearChat,
         enterChat,
       }}>
