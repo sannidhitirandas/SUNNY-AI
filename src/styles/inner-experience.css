@@ -524,7 +524,7 @@
 .sunny-home-screen,
 .sunny-memories-screen,
 .sunny-settings-screen {
-  padding-bottom: max(7.5rem, calc(6.4rem + env(safe-area-inset-bottom, 0px))) !important;
+  padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
 }
 .sunny-home-screen > .sunny-home-content > div:first-child,
 .sunny-memories-screen > div:first-child,
@@ -632,7 +632,7 @@
   .sunny-home-screen,
   .sunny-memories-screen,
   .sunny-settings-screen {
-    padding-bottom: max(7.8rem,calc(6.6rem + env(safe-area-inset-bottom,0px))) !important;
+    padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
 
