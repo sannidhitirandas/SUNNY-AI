@@ -42,7 +42,7 @@ const MessageBubbleBase: React.FC<MessageBubbleProps> = ({
     readingRef.current = !wasReading;
     setReading(!wasReading);
     if (wasReading) return;
-    const utterance = new SpeechSynthesisUtterance(message.content);
+    const utterance = new SpeechSynthesisUtterance(message.content.replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u200D\u20E3]/gu, ''));
     utterance.onend = utterance.onerror = () => { readingRef.current = false; setReading(false); };
     window.speechSynthesis.speak(utterance);
   };
