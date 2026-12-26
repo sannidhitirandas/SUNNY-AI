@@ -843,3 +843,12 @@
 @supports not (height: 100dvh) {
   .sunny-app-shell { height: 100vh; }
 }
+/* Make the navbar stand out from the page behind it */
+:root .nimbus-nav.sunny-liquid-navbar .nimbus-glass {
+  background: #2E1A52;
+  border: 1px solid rgba(216, 180, 254, .45);
+  box-shadow: 0 -6px 24px 12px rgba(18, 5, 31, .75), 0 8px 24px rgba(0, 0, 0, .5);
+}
+:root .nimbus-nav.sunny-liquid-navbar .nimbus-item:not([aria-current="page"]) {
+  color: #E4D7FA;
+}
