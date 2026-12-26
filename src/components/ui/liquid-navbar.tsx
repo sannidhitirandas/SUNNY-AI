@@ -232,6 +232,21 @@ const NIMBUS_CSS = `
     text-overflow: ellipsis;
   }
 }
+/* The bubble is the active item itself, so it always fits its icon + word exactly. */
+.nimbus-nav.sunny-liquid-navbar canvas,
+.nimbus-nav.sunny-liquid-navbar .nimbus-drop { display: none !important; }
+.nimbus-nav.sunny-liquid-navbar .nimbus-item { border-radius: 999px; transition: background-color .26s ease, box-shadow .26s ease; }
+.nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] {
+  background:
+    radial-gradient(120% 140% at 30% 0%, rgba(255,255,255,.55), rgba(255,255,255,0) 55%),
+    rgba(255,216,77,.26);
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.55),
+    inset 0 -2px 6px rgba(255,216,77,.3),
+    0 0 10px rgba(255,216,77,.55),
+    0 0 22px rgba(255,216,77,.28);
+}
+.nimbus-nav.sunny-liquid-navbar .nimbus-item[aria-current="page"] .nimbus-label { overflow: visible; max-width: 8rem; }
 @media (prefers-reduced-motion: reduce) {
   .nimbus-nav.sunny-liquid-navbar,
   .nimbus-nav.sunny-liquid-navbar .nimbus-label {
