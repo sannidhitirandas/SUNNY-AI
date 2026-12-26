@@ -122,7 +122,7 @@ export const VoiceConversationScreen: React.FC<VoiceConversationScreenProps> = (
     baselineAssistantIdRef.current = latest.id;
     if (!autoSpeak || !('speechSynthesis' in window)) return;
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(latest.content);
+    const utterance = new SpeechSynthesisUtterance(latest.content.replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\p{Regional_Indicator}\uFE0F\u200D\u20E3]/gu, ''));
     utterance.rate = 1;
     utterance.pitch = 1.04;
     utterance.onstart = () => setSpeaking(true);
