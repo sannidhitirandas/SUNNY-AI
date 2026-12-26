@@ -2324,3 +2324,15 @@ iframe {
   box-shadow: none !important;
   -webkit-tap-highlight-color: transparent;
 }
+/* Blackish pinkish purple on every screen (dark theme) */
+:root:not([data-theme='sunny-light']) :is(
+  .sunny-app-shell, .sunny-home-screen, .sunny-memories-screen, .sunny-settings-screen,
+  .sunny-chat-ui, .sunny-voice-screen, .sunny-subscreen, .sunny-auth-screen,
+  .sunny-onboarding, .sunny-prehome-video-backdrop
+) {
+  background:
+    radial-gradient(ellipse at 95% 0%, rgba(232,121,249,.22), transparent 50%),
+    radial-gradient(ellipse at 90% 30%, rgba(194,26,86,.18), transparent 55%),
+    radial-gradient(ellipse at 8% 100%, rgba(89,16,151,.28), transparent 55%),
+    linear-gradient(135deg, #2A0F3D 0%, #1E0A2C 55%, #12051F 100%) !important;
+}
