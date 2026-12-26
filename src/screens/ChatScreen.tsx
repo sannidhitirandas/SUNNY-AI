@@ -42,6 +42,20 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
   const { addMemory } = useMemories();
   const { background, wallpaperSrc, bubbleGradient, setChatBackground, availableBackgrounds, device } = useChatBackground();
 
+  // Keep the wallpaper at the full (keyboard-closed) height so it doesn't shift or
+  // rescale when the keyboard shrinks the screen. Reset when the width changes (rotation).
+  const [wallpaperHeight, setWallpaperHeight] = React.useState(() => window.innerHeight);
+  React.useEffect(() => {
+    let width = window.innerWidth;
+    const update = () => {
+      const rotated = window.innerWidth !== width;
+      width = window.innerWidth;
+      setWallpaperHeight((prev) => (rotated ? window.innerHeight : Math.max(prev, window.innerHeight)));
+    };
+    window.addEventListener('resize', update);
+    return () => window.removeEventListener('resize', update);
+  }, []);
+
   // Wallpaper-matched bubble backgrounds (Sunny's and yours), handed to CSS as variables.
   // Only on when a wallpaper is picked; "Plain" keeps the normal bubble colours.
   const bubbleColors = bubbleGradient ? bubbleGradient.dark : null;
@@ -167,7 +181,11 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
 
       {/* Chat wallpaper: image + theme-aware veil so message text stays readable */}
       {wallpaperSrc && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden lg:rounded-3xl">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 overflow-hidden lg:rounded-3xl"
+          style={device === 'mobile' ? { bottom: 'auto', height: wallpaperHeight } : undefined}
+        >
           {/* Same `device` rule as the picker: mobile set on phones/tablets, PC set on desktop */}
           <img
             key={wallpaperSrc}
