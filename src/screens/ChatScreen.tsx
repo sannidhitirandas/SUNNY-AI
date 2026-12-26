@@ -37,7 +37,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
   onBack,
 }) => {
   const navHidden = isNavHidden ?? isKeyboardVisible;
-  const { messages, isThinking, isLoadingOlderMessages, hasOlderMessages, loadOlderMessages, lastError, activeIntent, setActiveIntent, sendMessage, retryMessage, clearChat } = useChat();
+  const { messages, isThinking, isLoadingOlderMessages, hasOlderMessages, loadOlderMessages, lastError, activeIntent, setActiveIntent, sendMessage, retryMessage, regenerateReply, clearChat } = useChat();
   const { preferences } = usePreferences();
   const { addMemory } = useMemories();
   const { background, wallpaperSrc, bubbleGradient, setChatBackground, availableBackgrounds, device } = useChatBackground();
@@ -293,7 +293,7 @@ export const ChatScreen: React.FC<ChatScreenProps> = ({
               message={item}
               isFirstInGroup={!isSameGroup(previous, item)}
               isLastInGroup={!isSameGroup(item, next)}
-              onRetry={retryMessage}
+              onRetry={!next && !isThinking && previous?.role === 'user' && !previous.attachments?.length ? regenerateReply : undefined}
               onSaveAsMemory={preferences.memoryEnabled ? handleOpenSaveMemory : undefined}
             />
           );
