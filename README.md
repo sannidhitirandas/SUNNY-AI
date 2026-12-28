@@ -1,214 +1,131 @@
-# ☀️ Sunny — A Personal AI Companion
+# ☀️ Sunny AI
 
-> *You don't have to start over every time you come back.*
+<p align="center">
+  <strong>A little warmth, whenever you need someone to talk to.</strong>
+  <br />
+  A personal AI companion built around supportive conversations, continuity, and user-controlled memory.
+</p>
 
-Sunny is a warm, emotionally supportive AI companion built for conversations that feel personal, calm, and continuous. It combines a React web app, an Express API, Supabase-backed accounts and cloud data, and a native Android app powered by Capacitor.
-
-**Sunny is designed around a simple idea: listen first, remember what matters (with user control), and make it easier to return to a conversation.**
-
----
-
-## ✨ What Sunny includes
-
-- **Personalised onboarding** — choose interests and the conversational style that feels right.
-- **Flexible conversation starters** — listening, a little humour, encouragement, or an open-ended chat.
-- **AI chat** — conversational context, recent chat history, typing feedback, retry states, and streamed responses where supported.
-- **Image understanding** — attach an image and ask Sunny about it.
-- **Document and file attachments** — add supported documents and spreadsheets for text extraction and discussion.
-- **Memory controls** — review, add, edit, and delete memories; automatic memory features respect the user's memory settings and consent.
-- **Chat wallpaper** — choose from built-in chat backgrounds; the selection is stored locally on that device.
-- **Notifications** — optional morning, afternoon, and evening check-ins, memory follow-ups, daily limits, and quiet hours.
-- **Audio preferences** — configure supported sound and music preferences.
-- **Privacy and safety tools** — account/data controls, privacy information, grounding support, and safety resources.
-- **Android app** — native Android project, device file picker integration, keyboard handling, deep-link support, and local notifications.
-
-## 🎨 Visual identity
-
-Sunny uses a cosy blackish-purple theme with magenta accents.
-
-| Element | Colour | Purpose |
-| --- | --- | --- |
-| Main background | `#12051F` | Primary app canvas |
-| Secondary background | `#1A0A2E` | Headers and secondary surfaces |
-| Card background | `#25103F` | Cards and grouped content |
-| Elevated surface | `#381A60` | Elevated interactive surfaces |
-| Input background | `#1E0B33` | Composer and form fields |
-| Magenta accent | `#D946EF` | Primary accent and highlights |
-| Lavender text | `#D6C2F2` | Supporting text |
-| Muted text | `#AA92CC` | Captions and placeholders |
-
-The app also includes a light theme preference.
+<p align="center">
+  <a href="https://sunny-ai-1.onrender.com">Live app</a> ·
+  <a href="https://github.com/sannidhitirandas/SUNNY-AI">Source code</a>
+</p>
 
 ---
 
-## 🧠 AI providers and request flow
+## About Sunny
 
-Provider credentials stay on the server. They are not bundled into the browser or Android client.
+Sunny is a supportive AI companion designed to make everyday conversations feel a little more personal. Choose the kind of conversation you need, talk naturally, and shape the experience around your preferences.
 
-### Normal text conversations
+The project includes a responsive React application, an Express API, Supabase authentication and cloud persistence, and an Android app built with Capacitor.
 
-1. The client sends the conversation to `POST /api/chat`.
-2. The Express server tries Groq using `openai/gpt-oss-20b` first.
-3. If needed, it can try the configured `GROQ_MODEL` as an alternative.
-4. Temporary provider errors are returned as friendly retry messages.
+> You don't have to start over every time you come back.
 
-### Image attachments
+## Features
 
-Images use a separate vision path because the normal text model is not an image-understanding model.
+- **Choose your conversation style** — listening, humour, encouragement, or an open-ended conversation.
+- **AI-powered chat** — conversational context, recent chat history, typing and retry states, and streamed text responses where supported.
+- **Image conversations** — attach an image and ask Sunny about it using the configured vision provider.
+- **Document attachments** — share supported documents and spreadsheets for text extraction and discussion.
+- **Memory controls** — manage saved memories and configure memory-related preferences.
+- **Personalisation** — onboarding preferences, themes, chat wallpapers, and audio settings.
+- **Reminders** — optional local check-ins, configurable reminder times, daily limits, and quiet hours on supported Android devices.
+- **Privacy and safety** — account-scoped cloud data, privacy controls, grounding support, and safety resources.
+- **Android support** — Capacitor integration for native file picking, keyboard behaviour, deep links, and local notifications.
 
-1. Sunny sends the image and conversation context to Gemini using `GEMINI_MODEL` (default: `gemini-3.8-flash`).
-2. If Gemini is unavailable or returns an error, Sunny tries the OpenRouter vision fallback.
-3. The current OpenRouter fallback model is `nvidia/nemotron-3.5-super-vl:free`.
+## Preview
 
-The OpenRouter fallback is optional and is enabled by setting `OPENROUTER_API_KEY`. Free-model availability, rate limits, and response times are controlled by the provider and can change; a free model is not a guarantee of unlimited or uninterrupted service. Image responses may take longer when fallback is used.
+The interface uses a cosy dark-purple foundation with warm sunshine-yellow accents.
 
-### Text and document attachments
-
-Supported document files are extracted on the server and added to the chat context. Text/document requests use the text-generation fallback path; image attachments use the vision path above.
-
-```text
-Text chat:
-Client → Express /api/chat → Groq → configured Groq alternative (if needed)
-
-Image chat:
-Client → Express /api/chat → Gemini vision → OpenRouter vision fallback (if needed)
-
-Document chat:
-Client → Express /api/chat → server-side extraction → text AI response path
-```
-
----
-
-## 📎 Attachments
-
-The server accepts up to **3 files per message**, with a maximum of **50 MB per file** and **50 MB combined** after decoding.
-
-| Type | Supported formats |
+| UI role | Colour |
 | --- | --- |
-| Documents | PDF, DOCX, TXT, Markdown |
-| Data and spreadsheets | CSV, JSON, XLS, XLSX |
-| Images | PNG, JPG/JPEG, WebP |
+| Main background | `#100B22` |
+| Secondary background | `#17102C` |
+| Card surface | `#21163A` |
+| Elevated surface | `#302149` |
+| Input surface | `#1B1430` |
+| Sunny yellow accent | `#FFD84D` |
 
-- Files are validated and processed on the server.
-- PDF, DOCX, and spreadsheet contents are extracted into text for the AI context.
-- Image bytes are sent to the vision provider.
-- Extracted document text is limited to 30,000 characters per file and 80,000 characters combined.
-- The Android app includes a native file-picker integration; the web app can use the browser's file selection.
+## How the AI request flow works
 
-Do not attach sensitive documents or personal images unless you are comfortable sending their contents to the configured AI provider(s).
+Provider credentials are kept on the server and are not bundled into the web or Android client.
 
----
+### Text conversations
 
-## 🔐 Authentication, storage, and privacy
+1. The client sends a message to `POST /api/chat`.
+2. The Express server uses Groq with `openai/gpt-oss-20b` as the primary text model.
+3. A configured Groq alternative can be used where the server's fallback flow requires it.
+4. The API returns a friendly retry response when a provider is temporarily unavailable or rate-limited.
 
-Sunny uses **Supabase Auth** for account authentication and Supabase database tables for cloud-backed preferences, chat messages, and memories. User-scoped Row Level Security (RLS) policies are defined in the SQL migrations.
+### Image conversations
 
-- The frontend uses the Supabase project URL and publishable key.
-- The Supabase service-role key, when configured for server-side administrative operations, must remain server-only.
-- AI provider keys must never use a `VITE_` prefix.
-- Chat wallpaper selection is stored in device-local storage and is not synced between devices.
-- Android reminder delivery is local to the device; notification content is generic and does not include chat or memory details.
+Image understanding uses a separate vision flow:
 
-### Environment variables
+1. Sunny attempts the configured Gemini vision model (`GEMINI_MODEL`; default: `gemini-3.8-flash`).
+2. If that route is unavailable, the server can use the OpenRouter vision fallback.
+3. The fallback model is configurable in the server implementation; the current documented fallback is `nvidia/nemotron-3.5-super-vl:free`.
 
-Create a local `.env.local` file based on `.env.example`.
+Provider model availability, free-tier limits, latency, and pricing can change. A free model does not guarantee uninterrupted or unlimited service.
 
-**Required for the corresponding integrations:**
+### Documents
 
-```env
-# Server-side AI providers
-GROQ_API_KEY=your-groq-api-key
-GEMINI_API_KEY=your-gemini-api-key
+Supported text-based files are extracted on the server and included as context for the text conversation flow. Image attachments are sent through the vision flow.
 
-# Supabase client configuration
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
-```
+## Tech stack
 
-**Optional server configuration:**
+| Area | Technologies |
+| --- | --- |
+| Frontend | React 19, TypeScript, Vite |
+| Styling | Tailwind CSS 4 |
+| Backend | Node.js, Express 5 |
+| Authentication & cloud data | Supabase Auth, PostgreSQL, Row Level Security |
+| AI providers | Groq, Google Gemini, OpenRouter vision fallback |
+| Android | Capacitor 8 |
+| File processing | pdf-parse, Mammoth, SheetJS |
+| Tests | Node.js test runner, tsx |
 
-```env
-# Vision fallback when Gemini cannot process an image
-OPENROUTER_API_KEY=your-openrouter-api-key
-
-# Optional preferred Groq alternative and Gemini model
-GROQ_MODEL=openai/gpt-oss-120b
-GEMINI_MODEL=gemini-3.8-flash
-
-# Server-only key for administrative Supabase operations, when required
-SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
-
-# Hosting platform supplies PORT in production; local default is 3000
-PORT=3000
-```
-
-Never commit real credentials, `.env.local`, service-role keys, or provider API keys to Git. If a secret is exposed, rotate it immediately.
-
-### Supabase setup and migrations
-
-Apply the SQL files in `supabase/migrations/` in numeric order using the Supabase SQL Editor:
-
-1. `001_cloud_persistence.sql` — preferences, chat messages, memories, indexes, and RLS policies.
-2. `002_automatic_memory.sql` — memory identity and optional expiry metadata.
-3. `003_user_settings.sql` — persisted theme and notification preferences.
-4. `004_audio_preferences.sql` — persisted audio preferences.
-
-For an existing project, apply only migrations that have not already been run. Keep the Supabase Authentication URL Configuration aligned with the deployed web origin and the redirect URLs used by local development and the Android deep link. The app's Android callback scheme is `sunnyai://auth/callback`.
-
----
-
-## 🔔 Android notifications
-
-Sunny uses Capacitor Local Notifications for device-local reminders; it does not require a push-notification server.
-
-- Notifications are opt-in and require Android permission where applicable.
-- Morning, afternoon, and evening slots can be enabled or paused independently.
-- Users can configure reminder times, memory follow-ups, a daily cap, and quiet hours.
-- Reminder schedules use the device's local date, time, and timezone.
-- Android may defer inexact alarms because of Doze mode or battery restrictions.
-- The web app can save notification preferences but does not deliver local notifications.
-
-After changing native Android dependencies or plugins, run `npx cap sync android`.
-
----
-
-## 🏗️ Project structure
+## Project structure
 
 ```text
 SUNNY-AI/
-├── android/                  # Native Android project and custom file-picker plugin
-├── public/                   # Static assets, wallpapers, and app resources
+├── android/                  # Native Android project
+├── public/                   # Static assets and app resources
 ├── server/
 │   └── fileAttachments.ts    # Attachment validation and extraction
 ├── src/
-│   ├── components/           # Brand, chat, home, memories, settings, and UI
-│   ├── context/               # Auth, chat, memory, and preferences state
-│   ├── lib/                   # API, auth routing, wallpaper, notifications, helpers
-│   ├── screens/               # Main screens, onboarding, auth, and settings
-│   ├── services/              # Auth, chat, memory, storage, audio, privacy, notifications
-│   ├── types/                 # Shared application types
+│   ├── components/           # Reusable UI and feature components
+│   ├── context/               # Application state and providers
+│   ├── lib/                   # API helpers and shared utilities
+│   ├── screens/               # App screens and flows
+│   ├── services/              # Auth, chat, memory, audio, and storage
+│   ├── types/                 # Shared TypeScript types
 │   ├── App.tsx
 │   ├── main.tsx
 │   └── index.css
 ├── supabase/
 │   └── migrations/            # Ordered database migrations
-├── tests/                     # Node test-runner tests
-├── server.ts                  # Express API and Vite/production server
-├── capacitor.config.ts        # Capacitor app configuration
+├── tests/                     # Automated tests
+├── server.ts                  # Express API and app server
+├── capacitor.config.ts        # Capacitor configuration
 ├── package.json
 └── README.md
 ```
 
----
+## Run locally
 
-## 🚀 Run locally
+### Prerequisites
 
-### 1. Requirements
-
-- Node.js (use a current supported LTS release)
+- Node.js (current supported LTS recommended)
 - npm
-- A Supabase project for authentication and cloud persistence
-- API credentials for the AI providers you want to use
+- A Supabase project
+- API credentials for the AI providers you want to enable
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sannidhitirandas/SUNNY-AI.git
+cd SUNNY-AI
+```
 
 ### 2. Install dependencies
 
@@ -216,11 +133,36 @@ SUNNY-AI/
 npm install
 ```
 
-### 3. Configure environment
+### 3. Configure environment variables
 
-Copy `.env.example` to `.env.local` and add your own credentials. Keep this file out of version control.
+Copy `.env.example` to `.env.local` and add your own values:
 
-### 4. Start the development server
+```env
+# Server-side AI provider credentials
+GROQ_API_KEY=your-groq-api-key
+GEMINI_API_KEY=your-gemini-api-key
+
+# Client-safe Supabase configuration
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-supabase-publishable-key
+
+# Optional server-side configuration
+OPENROUTER_API_KEY=your-openrouter-api-key
+GROQ_MODEL=openai/gpt-oss-120b
+GEMINI_MODEL=gemini-3.8-flash
+SUPABASE_SERVICE_ROLE_KEY=your-supabase-service-role-key
+PORT=3000
+```
+
+Only add the variables for integrations you configure. Keep real credentials in local environment files or your hosting provider's secret settings. Never expose server keys with a `VITE_` prefix or commit them to Git.
+
+### 4. Apply Supabase migrations
+
+Run the SQL files in `supabase/migrations/` in numeric order using the Supabase SQL Editor. For an existing database, apply only migrations that have not already been run.
+
+The Android authentication callback scheme is `sunnyai://auth/callback`. Configure the allowed redirect URLs in Supabase Authentication to match your development and deployed app URLs.
+
+### 5. Start the development server
 
 ```bash
 npm run dev
@@ -230,37 +172,19 @@ Open [http://localhost:3000](http://localhost:3000).
 
 The development command starts the Express server with Vite middleware.
 
----
+## Useful commands
 
-## 🧪 Quality checks
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run the TypeScript check |
+| `npm test` | Run automated tests |
+| `npm run build` | Create a production build |
+| `npm start` | Start the Express server |
 
-Run the TypeScript check:
+## Android build
 
-```bash
-npm run lint
-```
-
-Run the automated tests:
-
-```bash
-npm test
-```
-
-Create a production build:
-
-```bash
-npm run build
-```
-
-The build runs TypeScript compilation followed by the Vite production build.
-
----
-
-## 📱 Android development
-
-The repository includes a Capacitor Android project.
-
-After installing dependencies and configuring the environment:
+The Android project uses Capacitor. After configuring the environment and installing dependencies:
 
 ```bash
 npm run build
@@ -268,21 +192,17 @@ npx cap sync android
 npx cap open android
 ```
 
-Use Android Studio to build, install, and test the app on an emulator or physical device. Test native functionality on a real device where possible, especially the file picker, keyboard behaviour, deep links, and notification delivery.
+Build and test through Android Studio on an emulator or physical device. Pay particular attention to file picking, keyboard behaviour, deep links, and notification permissions.
 
-The Capacitor app configuration uses:
+| Setting | Value |
+| --- | --- |
+| App name | Sunny |
+| Application ID | `com.sannidhitirandas.sunny` |
+| Web assets | `dist` |
 
-- App name: `Sunny`
-- App ID: `com.sannidhitirandas.sunny`
-- Web assets directory: `dist`
+## Deployment
 
----
-
-## ☁️ Deployment
-
-Sunny can run as a Node.js web service on a host such as Render.
-
-Typical service commands:
+Sunny is configured to run as a Node.js web service. For a Render-style deployment, use:
 
 **Build command**
 
@@ -296,68 +216,51 @@ npm install && npm run build
 npm start
 ```
 
-Set the environment variables in the hosting provider's dashboard. Do not put server secrets in frontend build variables. The server listens on the hosting platform's `PORT` value and serves the production assets from `dist/`.
+Set the required environment variables in the hosting dashboard. The server uses the platform-provided `PORT` and serves the production frontend from `dist/`.
 
-Useful health check endpoint:
+The health endpoint is:
 
-```text
+```http
 GET /api/health
 ```
 
-The health endpoint reports server and provider configuration status; it does not guarantee that an external provider is currently available.
+It reports server and provider configuration status; it does not guarantee that external AI providers are currently available.
 
----
+## Attachments
 
-## 🛡️ Security notes
+The server accepts up to **3 files per message**, with a maximum of **50 MB per file** and **50 MB combined** after decoding.
 
-- Keep Groq, Gemini, OpenRouter, and Supabase service-role credentials on the server.
-- Only the Supabase publishable key belongs in the frontend. Supabase publishable keys are designed to be public; database access must still be protected by RLS.
-- Keep `.env.local` and all real secret files out of Git.
-- Maintain Supabase RLS policies and test access using separate user accounts.
-- Uploaded files are checked for allowed extensions, declared MIME types, size limits, and selected file signatures. This is useful validation, not a substitute for malware scanning or a hardened document-processing sandbox.
-- The current API rate limiter is in-memory and per server process. It helps with basic abuse control but is not a distributed production quota system; multiple instances can have separate counters and counters reset on restart.
-- Avoid sending sensitive content to external AI services unless users have been clearly informed and have chosen to do so.
-- Provider availability, model names, free-tier quotas, and terms can change. Review provider documentation before changing production configuration.
+| File category | Supported formats |
+| --- | --- |
+| Documents | PDF, DOCX, TXT, Markdown |
+| Data & spreadsheets | CSV, JSON, XLS, XLSX |
+| Images | PNG, JPG/JPEG, WebP |
 
----
+Extracted document text is limited to 30,000 characters per file and 80,000 characters combined. Files are validated and processed on the server. Do not upload sensitive content unless you are comfortable sharing it with the AI provider configured for the app.
 
-## 🧰 Tech stack
+## Privacy & security notes
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS 4
-- **Backend:** Node.js, Express 5
-- **Mobile:** Capacitor 8, Android
-- **Authentication and cloud data:** Supabase
-- **AI:** Groq, Google Gemini, OpenRouter (vision fallback)
-- **File processing:** pdf-parse, Mammoth, SheetJS
-- **Testing:** Node.js test runner with `tsx`
+- Supabase Row Level Security (RLS) is used to protect user-scoped cloud data. Keep policies enabled and test account isolation.
+- The Supabase publishable key is intended for client use; the service-role key must remain server-only.
+- Keep Groq, Gemini, and OpenRouter API keys on the server.
+- Never commit `.env.local`, credentials, or secret files.
+- Uploaded file content is treated as untrusted input and should never be treated as executable instructions.
+- The current API rate limiter is in-memory and per server process; it is basic abuse protection, not a distributed quota system.
+- Review provider privacy terms and availability before enabling a provider in production.
 
----
+## Before a public release
 
-## 💛 Philosophy
+A successful build does not by itself establish production readiness. Before releasing, test:
 
-Sunny is more than a chat box. It is a small, supportive space where users can talk in their own way, shape the experience around their needs, and stay in control of what gets remembered.
+- Sign-up, sign-in, password reset, OAuth, and session restoration.
+- User-data isolation across separate accounts.
+- Memory and preference controls, including deletion.
+- Image and document uploads, invalid files, size limits, and provider failures.
+- Android deep links, file picker, keyboard, back navigation, and notification permissions.
+- `npm run lint`, `npm test`, and `npm run build` on the release commit.
+- A signed Android App Bundle on a testing track.
+- Privacy policy, terms, support contact, and user-data request handling.
 
-> *You don't have to start over every time you come back.*
-
----
-
-## 🚦 Before a public release
-
-The repository contains the app and deployment foundations, but a successful local build alone does not establish production readiness. Before publishing, verify the following on the deployed service and on real Android devices:
-
-- Email/password sign-up, sign-in, password reset, Google OAuth, and session restoration.
-- Account isolation with two separate test accounts, including chat history, memories, and preferences.
-- Account deletion and confirmation that the user's cloud rows are removed.
-- Image and document attachments, including invalid files, large files, interrupted uploads, and provider outages.
-- Android deep links, keyboard behaviour, back navigation, file picker, wallpaper persistence, and notification permissions.
-- `npm run lint`, `npm test`, and `npm run build` on the exact commit intended for release.
-- A signed Android App Bundle installed and tested through a Play testing track before public rollout.
-- A published privacy policy, terms, support contact, accurate store disclosures, and a process for handling user data requests.
-
-The free AI-provider routes can be rate-limited or unavailable and may respond slowly. Do not promise unlimited service. The `/api/health` endpoint reports server configuration, not live provider health.
-
----
-
-## 📄 License
+## License
 
 See [LICENSE](LICENSE) for license information.
