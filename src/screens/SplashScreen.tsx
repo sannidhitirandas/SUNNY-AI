@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { SunnySun } from '@/components/brand/SunnySun';
 import { audioService } from '@/services/audioService';
 import { usePreferences } from '@/context/PreferencesContext';
+import { RibbonBackground } from '@/components/brand/RibbonBackground';
 
 interface SplashScreenProps {
   onReady: () => void;
@@ -34,7 +35,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onReady }) => {
     const timer = window.setTimeout(onReady, prefersReducedMotion ? 250 : 3000);
     return () => clearTimeout(timer);
   }, [onReady, preferences.audioPreferences.musicEnabled, preferences.audioPreferences.selectedBackgroundMusic]);
-
+<RibbonBackground />
   return (
     <div
       className="sunrise-screen fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden p-6 text-center select-none"
