@@ -43,6 +43,7 @@ export const SplashScreen: React.FC<SplashScreenProps> = ({ onReady }) => {
       aria-live="polite"
       aria-label="Sunny is waking up"
     >
+      <RibbonBackground />
       <style>{`
         .sunrise-screen {
           isolation: isolate;
