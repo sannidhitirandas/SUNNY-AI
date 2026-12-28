@@ -17,7 +17,7 @@
 
 Sunny is a supportive AI companion designed to make everyday conversations feel a little more personal. Choose the kind of conversation you need, talk naturally, and shape the experience around your preferences.
 
-The project includes a responsive React application, an Express API, Supabase authentication and cloud persistence, and an Android app built with Capacitor.
+The project includes a responsive React application, an Express API, and Supabase authentication and cloud persistence.
 
 > You don't have to start over every time you come back.
 
@@ -29,9 +29,8 @@ The project includes a responsive React application, an Express API, Supabase au
 - **Document attachments** — share supported documents and spreadsheets for text extraction and discussion.
 - **Memory controls** — manage saved memories and configure memory-related preferences.
 - **Personalisation** — onboarding preferences, themes, chat wallpapers, and audio settings.
-- **Reminders** — optional local check-ins, configurable reminder times, daily limits, and quiet hours on supported Android devices.
+- **Reminders** — optional check-ins with configurable reminder times, daily limits, and quiet hours.
 - **Privacy and safety** — account-scoped cloud data, privacy controls, grounding support, and safety resources.
-- **Android support** — Capacitor integration for native file picking, keyboard behaviour, deep links, and local notifications.
 
 ## Preview
 
@@ -80,7 +79,6 @@ Supported text-based files are extracted on the server and included as context f
 | Backend | Node.js, Express 5 |
 | Authentication & cloud data | Supabase Auth, PostgreSQL, Row Level Security |
 | AI providers | Groq, Google Gemini, OpenRouter vision fallback |
-| Android | Capacitor 8 |
 | File processing | pdf-parse, Mammoth, SheetJS |
 | Tests | Node.js test runner, tsx |
 
@@ -88,7 +86,6 @@ Supported text-based files are extracted on the server and included as context f
 
 ```text
 SUNNY-AI/
-├── android/                  # Native Android project
 ├── public/                   # Static assets and app resources
 ├── server/
 │   └── fileAttachments.ts    # Attachment validation and extraction
@@ -106,7 +103,6 @@ SUNNY-AI/
 │   └── migrations/            # Ordered database migrations
 ├── tests/                     # Automated tests
 ├── server.ts                  # Express API and app server
-├── capacitor.config.ts        # Capacitor configuration
 ├── package.json
 └── README.md
 ```
@@ -160,7 +156,7 @@ Only add the variables for integrations you configure. Keep real credentials in 
 
 Run the SQL files in `supabase/migrations/` in numeric order using the Supabase SQL Editor. For an existing database, apply only migrations that have not already been run.
 
-The Android authentication callback scheme is `sunnyai://auth/callback`. Configure the allowed redirect URLs in Supabase Authentication to match your development and deployed app URLs.
+Configure the allowed redirect URLs in Supabase Authentication to match your development and deployed app URLs.
 
 ### 5. Start the development server
 
@@ -181,24 +177,6 @@ The development command starts the Express server with Vite middleware.
 | `npm test` | Run automated tests |
 | `npm run build` | Create a production build |
 | `npm start` | Start the Express server |
-
-## Android build
-
-The Android project uses Capacitor. After configuring the environment and installing dependencies:
-
-```bash
-npm run build
-npx cap sync android
-npx cap open android
-```
-
-Build and test through Android Studio on an emulator or physical device. Pay particular attention to file picking, keyboard behaviour, deep links, and notification permissions.
-
-| Setting | Value |
-| --- | --- |
-| App name | Sunny |
-| Application ID | `com.sannidhitirandas.sunny` |
-| Web assets | `dist` |
 
 ## Deployment
 
@@ -256,9 +234,7 @@ A successful build does not by itself establish production readiness. Before rel
 - User-data isolation across separate accounts.
 - Memory and preference controls, including deletion.
 - Image and document uploads, invalid files, size limits, and provider failures.
-- Android deep links, file picker, keyboard, back navigation, and notification permissions.
 - `npm run lint`, `npm test`, and `npm run build` on the release commit.
-- A signed Android App Bundle on a testing track.
 - Privacy policy, terms, support contact, and user-data request handling.
 
 ## License
