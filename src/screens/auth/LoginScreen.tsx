@@ -5,6 +5,7 @@ import { isValidEmailAddress, validateLoginFields } from '@/lib/authValidation';
 import { SunnyAuthHero } from '@/components/brand/SunnyAuthHero';
 import { AppInput } from '@/components/ui/AppInput';
 import { AppButton } from '@/components/ui/AppButton';
+import { RibbonBackground } from '@/components/brand/RibbonBackground';
 
 interface LoginScreenProps {
   onLoginSuccess: () => void;
@@ -114,6 +115,7 @@ export const LoginScreen: React.FC<LoginScreenProps> = ({
 
   return (
     <div className="login-screen sunny-auth-screen relative min-h-[100dvh] w-full overflow-x-hidden overflow-y-auto">
+      <RibbonBackground />
       <style>{`
         .login-screen {
           isolation: isolate;
