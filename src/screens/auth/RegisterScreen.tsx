@@ -6,6 +6,7 @@ import { SunnyAuthHero } from '@/components/brand/SunnyAuthHero';
 import { AppInput } from '@/components/ui/AppInput';
 import { AppButton } from '@/components/ui/AppButton';
 import { validateRegistrationFields } from '@/lib/authValidation';
+import { RibbonBackground } from '@/components/brand/RibbonBackground';
 
 interface RegisterScreenProps {
   onRegisterSuccess: () => void;
@@ -82,6 +83,7 @@ export const RegisterScreen: React.FC<RegisterScreenProps> = ({
 
   return (
     <div className="reg-screen sunny-auth-screen relative min-h-[100dvh] w-full overflow-x-hidden overflow-y-auto">
+      <RibbonBackground />
       <style>{`
         .reg-screen {
           isolation: isolate;
