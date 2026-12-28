@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Sun } from 'lucide-react';
 
 const DAILY_REMINDERS = [
@@ -11,20 +11,30 @@ const DAILY_REMINDERS = [
 ];
 
 export const DailySunshineCard: React.FC = () => {
-  const dayIndex = Math.floor(Date.now() / 86400000) % DAILY_REMINDERS.length;
+  // Starts on today's message; each tap on the sun shows the next one.
+  const [index, setIndex] = useState(() => Math.floor(Date.now() / 86400000) % DAILY_REMINDERS.length);
 
   return (
-    <section
-      className="sunny-daily-reminder relative my-3 overflow-hidden rounded-3xl border border-[#FFD84D]/45 px-5 py-6 text-center"
-      style={{
-        background: 'radial-gradient(ellipse at 50% 0%, rgba(255,216,77,.28), transparent 65%), linear-gradient(145deg,#3B1F66,#25103F)',
-        boxShadow: '0 0 24px rgba(255,216,77,.22), inset 0 1px 0 rgba(255,255,255,.12)',
-      }}
-      aria-label="Little reminder"
-    >
-      <Sun size={30} className="mx-auto mb-2 text-[#FFD84D] drop-shadow-[0_0_10px_rgba(255,216,77,.8)]" aria-hidden="true" />
-      <p className="mx-auto max-w-xl text-2xl leading-snug text-[#FFF4CC] sm:text-3xl" style={{ fontFamily: 'Gabriola, Georgia, serif' }}>
-        {DAILY_REMINDERS[dayIndex]}
+    <section className="sunny-daily-reminder my-3 px-3 py-4 text-center" aria-label="Little reminder">
+      <style>{`
+        @keyframes sunny-note-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+        .sunny-note { animation:sunny-note-in .5s ease both; text-shadow:0 0 10px rgba(255,216,77,.75),0 0 28px rgba(232,121,249,.55); }
+        :root[data-theme='sunny-light'] .sunny-note { color:#4A2A73; text-shadow:0 0 14px rgba(255,190,40,.55); }
+        .sunny-note-button:hover svg { transform:rotate(45deg) scale(1.12); }
+        .sunny-note-button svg { transition:transform .3s ease; }
+        @media (prefers-reduced-motion:reduce) { .sunny-note { animation:none; } .sunny-note-button svg { transition:none; } }
+      `}</style>
+      <button
+        type="button"
+        onClick={() => setIndex((i) => (i + 1) % DAILY_REMINDERS.length)}
+        className="sunny-note-button mx-auto mb-1 flex h-12 w-12 items-center justify-center rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#FFD84D]"
+        aria-label="Show another message"
+        title="Tap for another message"
+      >
+        <Sun size={30} className="text-[#FFD84D] drop-shadow-[0_0_12px_rgba(255,216,77,.95)]" aria-hidden="true" />
+      </button>
+      <p key={index} aria-live="polite" className="sunny-note mx-auto max-w-xl text-3xl leading-snug text-[#FFF4CC] sm:text-4xl" style={{ fontFamily: 'Gabriola, Georgia, serif' }}>
+        {DAILY_REMINDERS[index]}
       </p>
     </section>
   );
