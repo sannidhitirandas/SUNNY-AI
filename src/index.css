@@ -2356,3 +2356,9 @@ iframe {
   overflow-y: auto !important;
 }
 .sunny-recovery-screen { justify-content: safe center !important; }
+/* Let the welcome and onboarding pages scroll */
+.sunny-onboarding {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto !important;
+}
