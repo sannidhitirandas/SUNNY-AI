@@ -9,6 +9,7 @@ import { usePreferences } from '@/context/PreferencesContext';
 import { useChat } from '@/context/ChatContext';
 import { notificationService } from '@/services/notificationService';
 import { audioService } from '@/services/audioService';
+import { RibbonBackground } from '@/components/brand/RibbonBackground';
 
 import { SplashScreen } from '@/screens/SplashScreen';
 import { LoginScreen } from '@/screens/auth/LoginScreen';
@@ -413,8 +414,7 @@ export function App() {
           .sunny-prehome-loading .border-\\[\\#D946EF\\] { border-color:#E879F9; }
           .sunny-prehome-loading-content { text-shadow:0 1px 2px rgba(0,0,0,.98),0 3px 10px rgba(0,0,0,.95),0 8px 24px rgba(0,0,0,.88); }
         `}</style>
-        <div className="sunny-prehome-video-backdrop" aria-hidden="true">
-        </div>
+        <RibbonBackground />
         <div className="sunny-prehome-loading-content" role="status" aria-live="polite" aria-label="Sunny is getting ready">
           <div className="w-8 h-8 rounded-full border-3 border-[#E879F9] border-t-transparent animate-spin" />
           <span className="mt-4 text-[11px] font-bold tracking-[0.18em] text-[#E879F9]">GETTING SUNNY READY</span>
