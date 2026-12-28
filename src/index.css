@@ -2349,3 +2349,10 @@ iframe {
   .sunny-home-screen .sunny-home-content > :nth-child(5) { grid-area: 4 / 1; }
   .sunny-home-screen .sunny-home-content > :nth-child(6) { grid-area: 5 / 1; }
 }
+/* Let login, register and password recovery scroll */
+.sunny-auth-screen {
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto !important;
+}
+.sunny-recovery-screen { justify-content: safe center !important; }
