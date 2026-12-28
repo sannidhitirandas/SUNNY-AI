@@ -5,6 +5,7 @@ import { notificationService } from '@/services/notificationService';
 import { PersonalityTone } from '@/types/user';
 import { SunnySun } from '@/components/brand/SunnySun';
 import { AppButton } from '@/components/ui/AppButton';
+import { RibbonBackground } from '@/components/brand/RibbonBackground';
 import {
   Sparkles,
   Smile,
@@ -369,7 +370,8 @@ export const OnboardingFlow: React.FC<OnboardingFlowProps> = ({
   };
 
   return (
-    <div className="ob-screen sunny-onboarding relative min-h-[100dvh] w-full overflow-x-hidden overflow-y-auto">
+    <div className="ob-screen isolate sunny-onboarding relative min-h-[100dvh] w-full overflow-x-hidden overflow-y-auto">
+      <RibbonBackground />
       <OnboardingStyles />
 
       {SPARKLES.map((sparkle, index) => (
