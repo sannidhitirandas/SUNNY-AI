@@ -2362,3 +2362,12 @@ iframe {
   height: 100dvh;
   overflow-y: auto !important;
 }
+/* Smaller Sunny in the Home card on PC */
+@media (min-width: 1024px) {
+  .sunny-home-hero .sunny-hero-art {
+    height: 70% !important;
+    width: 32% !important;
+    right: 3rem !important;
+    bottom: 1rem !important;
+  }
+}
